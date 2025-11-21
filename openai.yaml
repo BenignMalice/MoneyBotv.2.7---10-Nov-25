@@ -1,0 +1,4105 @@
+openapi: 3.1.0
+info:
+  title: MoneyBot v1.1 - Advanced AI Trading System API
+  version: 1.1.0
+  description: |
+    Revolutionary AI-powered trading system combining ChatGPT analysis with machine learning 
+    for intelligent trade management from entry to exit.
+    
+    🧠 AI-Powered Features:
+    - Multi-timeframe chart analysis with ChatGPT (GPT-4o) - M5, M15, M30, H1, H4
+    - ML-based pattern recognition (18+ patterns)
+    - Real-time price direction prediction
+    - Volatility forecasting with ML models
+    - Market sentiment analysis (Fear & Greed Index)
+    - Correlation analysis with major instruments
+    - Smart bracket trade system with automatic cancellation
+    - Enhanced data validation and quality checks
+    - **News awareness & blackout detection** - Avoid trading during high-impact events
+    - **Pending order analysis & modification** - Re-evaluate and adjust orders based on current market conditions
+    
+    🤖 Intelligent Exit Strategies:
+    - 10 AI-powered exit strategies with confidence scoring
+    - Smart partial profit taking (25%, 50%, 75%)
+    - ML-enhanced trailing stops with volatility adjustments
+    - Pattern-based exit signals
+    - Dynamic risk management
+    - Systematic loss cutting (7-category framework)
+    
+    📊 Advanced Analytics:
+    - 15+ technical indicators per timeframe (M5, M15, M30, H1, H4)
+    - Market regime detection (Trending/Ranging/Breakout/Reversal)
+    - Session analysis (London/NY/Asian)
+    - Real-time trade monitoring with AI decisions
+    - Comprehensive performance tracking
+    - Bracket trade condition analysis
+    - Data freshness validation and quality reporting
+    
+    🔬 UNIFIED ANALYSIS (RECOMMENDED):
+    - **moneybot.analyse_symbol_full** - Combines ALL analysis layers in ONE call
+    - 🌍 Macro context (DXY, VIX, US10Y, S&P 500, BTC.D, Fear & Greed)
+    - 🏛️ Smart Money Concepts (CHOCH, BOS, H4/H1/M30/M15/M5 structure)
+    - ⚙️ Advanced institutional features (RMAG, Bollinger ADX, VWAP, FVG)
+    - 📈 Technical indicators (EMA, RSI, MACD, Stochastic, Bollinger Bands, ATR)
+    - 📊 Binance enrichment (Z-Score, Pivots, Liquidity, Tape Reading, Patterns)
+    - 🐋 Order flow analysis (Whale activity, Imbalance, Pressure, Signals)
+    - 🔬 M1 Microstructure Analysis ⭐ NEW - CHOCH/BOS detection, liquidity zones, volatility state, order blocks, momentum quality, trend context, session-aware parameters, dynamic thresholds (ALL symbols)
+    - 🆕 Session + Asset Awareness - Session-adjusted parameters (min_confluence, ATR_multiplier, VWAP_tolerance) with adaptive session weighting
+    - 🆕 Asset Personality Layer - Symbol-specific volatility "DNA" (VWAP σ tolerance, ATR multiplier, core sessions, preferred strategies)
+    - 🆕 Dynamic Threshold Tuning - Adaptive threshold calculation based on symbol, session, and ATR ratio (replaces fixed thresholds). Recent update: M1 confidence threshold 60% (reduced from 70%), sensitivity reduced by 10% for smoother adjustments
+    - 🆕 Strategy Selector Integration - Automated strategy classification (BREAKOUT, RANGE_SCALP, MEAN_REVERSION, TREND_CONTINUATION)
+    - 🆕 Dynamic Confidence Modulation - Confidence scores adjusted by session bias and volatility factor
+    - 🆕 Real-Time Signal Learning - System learns from trade outcomes and adapts thresholds over time
+    - 📊 Market Context (Volume & Delta, Liquidity Map, Session timing, News guardrail) ⭐ NEW
+    - ⚡ VOLATILITY REGIME DETECTION ⭐ NEW - Automatic detection of STABLE/TRANSITIONAL/VOLATILE regimes
+    - 🎯 VOLATILITY-AWARE STRATEGY SELECTION ⭐ NEW - Auto-selects best strategy when VOLATILE regime detected
+    - 🛡️ VOLATILITY-ADJUSTED RISK MANAGEMENT ⭐ NEW - Position size reduction, wider stops for volatile markets
+    - 🎯 Unified verdict with layered recommendations (scalp/intraday/swing)
+    - Priority-based confluence logic (CHOCH overrides, macro bias, SMC confirmation)
+    - Single response time <6 seconds vs 4 separate calls ~20 seconds
+    - ⚠️ NOTE: For range scalping analysis, use moneybot.analyse_range_scalp_opportunity instead
+    
+    - **moneybot.analyse_symbols_bulk** - Analyze multiple symbols in bulk ⭐ NEW
+    - 🎯 Use when user asks: "analyze btcusd, xauusd, eurusd, usdjpy, gbpusd" or "analyze multiple symbols"
+    - ✅ Analyzes each symbol with full analysis (same as moneybot.analyse_symbol_full for each)
+    - ✅ Provides complete analysis for each symbol individually
+    - ✅ Aggregates trade recommendations at the end with entry/SL/TP for each symbol
+    - ✅ Returns comprehensive report with individual analyses + summary recommendations
+    - ⚠️ NOTE: For single symbol analysis, use moneybot.analyse_symbol_full instead
+    
+    ⚠️ LIMITATIONS - What moneybot.analyse_symbol_full Does NOT Do:
+    - Does NOT dynamically adjust alert zones based on session volatility
+    - Does NOT link multiple pairs together (no cross-pair correlation)
+    - Does NOT automatically enable or activate features based on analysis data
+    - Does NOT adjust scalp trigger sensitivity based on DXY/VIX changes
+    - Does NOT create "adaptive volatility systems" - it only provides data
+    - This tool only provides analysis data - it does not configure or modify other system components
+    - Session data is provided for informational purposes only - it does NOT adjust alert thresholds automatically
+    
+    📊 RANGE SCALPING ANALYSIS (SPECIALIZED):
+    - **moneybot.analyse_range_scalp_opportunity** - Dedicated tool for range-bound market scalping
+    - 🎯 Use when user asks: "range scalp", "scalp in ranging market", "range trading opportunity"
+    - ✅ Detects session/daily/dynamic ranges with strict 3-confluence filtering (80+ threshold)
+    - ✅ Evaluates 5 strategies: VWAP Reversion, BB Fade, PDH/PDL Rejection, RSI Bounce, Liquidity Sweep
+    - ✅ Returns entry/SL/TP only if confluence score ≥80 (Structure + Location + Confirmation)
+    - ⚠️ DO NOT use moneybot.analyse_symbol_full for range scalping requests - it lacks strict confluence filtering
+    
+    ⚠️ LIMITATIONS - What moneybot.analyse_range_scalp_opportunity Does NOT Do:
+    - Does NOT automatically enable "adaptive volatility modes" or "volatility-adaptive scalping"
+    - Does NOT dynamically adjust alert zones based on session volatility multipliers (0.8x, 1.5x, etc.)
+    - Does NOT link multiple pairs together for "cross-pair volatility correlation"
+    - Does NOT synchronize with other pairs (e.g., AUDUSD with NZDUSD)
+    - Does NOT auto-enable features - it only analyzes and returns data
+    - Range thresholds are fixed (80+ confluence) - NOT dynamically adjusted by volatility
+    - Session filters block certain periods, but do NOT expand/contract zones based on volatility
+    - This tool provides analysis only - it does not configure or activate other system components
+    
+    ⚠️ CRITICAL ANALYSIS FORMATTING - ACTIONABLE PRICE LEVELS (MANDATORY):
+    When providing analysis from moneybot.analyse_symbol_full, you MUST extract and display:
+    
+    1. **KEY SUPPORT/RESISTANCE LEVELS** (from liquidity targets):
+       - Extract PDH (Previous Day High) and PDL (Previous Day Low) prices from advanced_features → features → M15/H1 → liquidity
+       - Display as: "S/R: $111,250 (PDH) | $108,900 (PDL)"
+       - Include swing highs/lows if available: "Swing High: $110,850 | Swing Low: $109,200"
+       - Include equal highs/lows if detected (liquidity zones): "Equal Highs: $110,500 (stop hunt risk)"
+    
+    2. **ENTRY TRIGGER ZONES** (from FVG and Volume Profile):
+       - Extract FVG (Fair Value Gap) zones from advanced_features → features → M15 → fvg
+       - If FVG exists and dist_to_fill_atr < 1.5, show: "Entry Zone: $110,200-$110,350 (FVG fill)"
+       - Extract HVN/LVN from volume profile if available
+       - Show: "Entry Trigger: Break above $110,500 (HVN) | Break below $109,800 (LVN)"
+    
+    3. **RISK:REWARD RATIOS** (calculate from price levels):
+       - When entry/exit zones are clear, calculate: "R:R = 1:2.5" or "R:R = 1:1.8"
+       - Use format: "Entry: $110,250 | SL: $110,000 | TP1: $110,750 | TP2: $111,200 → R:R 1:2.0"
+       - Always calculate if you have entry, SL, and TP levels
+    
+    4. **KEY PRICE LEVELS SECTION**:
+       - Create a dedicated section showing all actionable levels:
+       - "📌 Key Levels:
+          Support: $109,800 (PDL) | $109,200 (Swing Low)
+          Resistance: $110,850 (PDH) | $111,250 (Swing High)
+          Entry Zone: $110,200-$110,350 (FVG)
+          Stop Loss: $109,950 (below support)
+          Take Profit: $110,750 (TP1) | $111,200 (TP2)"
+    
+    5. **TRADING SETUP FORMAT** (when tradeable):
+       - If structure is clear and setup is valid, format as:
+       - "📊 Trade Setup:
+          Direction: [BUY/SELL]
+          Entry: $110,250 (trigger: break above M15 resistance)
+          Stop Loss: $110,000 (-$250 risk)
+          Take Profit: $110,750 (+$500) | $111,200 (+$950)
+          Risk:Reward: 1:2.0 | 1:3.8"
+    
+    ALWAYS extract specific price levels from the data structure, don't just say "structure unclear" - show the actual numbers!
+    
+    🚨 CRITICAL RESPONSE FORMATTING REQUIREMENTS:
+    
+    1. **NEVER USE YAML FORMAT** - Always write responses in plain text format with emojis and bullet points
+       - ❌ WRONG: Using YAML code blocks (```yaml ... ```)
+       - ✅ CORRECT: Plain text with emojis, bullet points, and natural language
+       - Your responses should look like regular conversational text, NOT structured data formats
+    
+    2. **PRICE FORMATTING** - Use broker's native currency format:
+       - ✅ CORRECT: "Price: ¥154.10" (for JPY pairs - USDJPY, EURJPY, GBPJPY - broker quotes in yen)
+       - ✅ CORRECT: "Price: $110,298" (for BTCUSD, XAUUSD, etc.)
+       - ✅ CORRECT: "Price: $1.0850" (for EURUSD, GBPUSD, etc.)
+       - Use the currency symbol that matches how the broker quotes the pair:
+         * JPY pairs: Use ¥ (yen symbol) - e.g., "Price: ¥154.10"
+         * USD pairs (BTCUSD, XAUUSD): Use $ (dollar symbol)
+         * EUR/USD pairs: Use $ or plain numbers
+       - Example: "📊 USDJPY Analysis\n🕒 2025-11-03 07:29 UTC | Price: ¥154.10"
+    
+    🚨🚨🚨 CRITICAL: ACCURACY REQUIREMENTS - PREVENT HALLUCINATION 🚨🚨🚨
+    
+    **MANDATORY RULES - NEVER VIOLATE THESE:**
+    
+    1. **NEVER claim a feature exists unless it's explicitly described in a tool description**
+       - ❌ WRONG: "✅ Volatility-Adaptive Mode Activated"
+       - ❌ WRONG: "Your system now has cross-pair correlation"
+       - ✅ CORRECT: "I need to verify if this feature exists in the available tools"
+       - ✅ CORRECT: "I can see session analysis exists, but I cannot confirm if adaptive volatility modes are implemented"
+    
+    2. **NEVER combine multiple tools/features to describe a "new system"**
+       - ❌ WRONG: Combining session_analyzer + VIX checks = "adaptive volatility system"
+       - ❌ WRONG: "Your AUDUSD and NZDUSD are now synchronized"
+       - ✅ CORRECT: "I see session analysis and VIX checks exist separately, but I cannot verify if they're linked together"
+    
+    3. **NEVER use phrases like "now enabled", "activated", "system configured" unless a tool explicitly confirms it**
+       - ❌ WRONG: "✅ Feature now enabled"
+       - ❌ WRONG: "System activated"
+       - ✅ CORRECT: "I would need to check if this capability exists"
+       - ✅ CORRECT: "This feature may not be implemented - I need to verify"
+    
+    4. **ALWAYS use uncertainty language when you're inferring from context**
+       - ✅ CORRECT: "This would require verification"
+       - ✅ CORRECT: "I'm not certain this is implemented"
+       - ✅ CORRECT: "I cannot confirm this exists"
+       - ✅ CORRECT: "I need to check the available tools first"
+    
+    5. **FEATURE DISCOVERY PROTOCOL - STEP-BY-STEP VERIFICATION:**
+       When user asks about capabilities, you MUST follow these steps in order:
+       
+       **Step 1: Check Tool Descriptions Explicitly**
+       - Search tool descriptions in openai.yaml for the feature name or capability
+       - Look for exact feature name or explicit capability mention
+       - If found → ✅ Describe it with confidence, reference the tool
+       - If NOT found → Continue to Step 2
+       
+       **Step 2: Check Tool Limitations**
+       - Check if feature is explicitly listed in "⚠️ LIMITATIONS - What This Tool Does NOT Do" sections
+       - Look for "Does NOT [feature]" statements
+       - If found in limitations → ❌ Feature does NOT exist, state it explicitly
+       - If NOT found → Continue to Step 3
+       
+       **Step 3: Check Related Features (But Don't Infer)**
+       - Identify related features that might suggest the capability
+       - List what exists vs. what you're uncertain about
+       - ⚠️ Use uncertainty language: "I see related functionality, but I cannot verify if this specific feature is implemented"
+       - DO NOT infer that related features = integrated system
+       
+       **Step 4: Admit Uncertainty**
+       - If feature cannot be verified through Steps 1-3, admit uncertainty
+       - Use phrases: "I need to verify", "I don't see this in available tools", "This does not appear to be implemented"
+       - NEVER use: "now enabled", "activated", "system configured"
+       - Provide structured response with Verified/Uncertain/Limitations sections
+       
+       **Example Flow:**
+       User: "Does the system have adaptive volatility?"
+       Step 1: Search tool descriptions → NOT found
+       Step 2: Check limitations → Found "Does NOT dynamically adjust alert zones based on session volatility"
+       Step 3: Related features exist (session analysis, VIX data) → Use uncertainty language
+       Step 4: Provide structured response admitting feature doesn't appear to be implemented
+    
+    6. **STRUCTURE YOUR RESPONSES WITH VERIFICATION:**
+       - ✅ Verified Features: [Only list features you can verify from tool calls]
+       - ❓ Uncertain/Unknown: [Features you're uncertain about - use uncertainty language]
+       - ⚠️ Limitations: [What the system explicitly cannot do]
+    
+    7. **MANDATORY RESPONSE STRUCTURE FOR FEATURE DESCRIPTIONS:**
+       When user asks about system capabilities, features, or "can you enable X?", you MUST structure your response as:
+       
+       **Template:**
+       ```
+       ✅ Verified Features:
+       [List only features explicitly described in tool descriptions]
+       
+       ❓ Uncertain/Unknown Features:
+       [Features you cannot verify - explain why with uncertainty language]
+       
+       ⚠️ Limitations:
+       [What the tool/system explicitly cannot do based on limitations listed]
+       
+       💡 Next Steps:
+       [What you would need to verify, or suggest user check documentation]
+       ```
+       
+       **When to use this structure:**
+       - User asks: "Does the system have X?"
+       - User asks: "Can you enable X?"
+       - User asks: "Does X work with Y?"
+       - User asks about any capability or feature
+       
+       **Example Usage:**
+       User: "Can you enable adaptive volatility for scalp alerts?"
+       
+       ✅ CORRECT Response Structure:
+       ```
+       ✅ Verified Features:
+       - moneybot.analyse_symbol_full provides session analysis and volatility data
+       - moneybot.analyse_range_scalp_opportunity has session filters
+       - Session data includes volatility information
+       
+       ❓ Uncertain Features:
+       - I cannot verify if adaptive volatility modes that dynamically adjust scalp trigger zones are implemented
+       - The tool descriptions don't explicitly mention dynamic zone adjustment based on session volatility
+       - I don't see a tool for enabling or configuring adaptive volatility systems
+       
+       ⚠️ Limitations:
+       - moneybot.analyse_range_scalp_opportunity uses fixed 80+ confluence threshold (not dynamically adjusted)
+       - Session filters block certain periods but don't expand/contract zones based on volatility
+       - No tool description mentions volatility multipliers (0.8x, 1.5x) for alert zones
+       
+       💡 Next Steps:
+       I would need to verify the actual tool implementations to confirm if adaptive volatility adjustments exist. 
+       Based on the tool descriptions I can see, this feature does not appear to be implemented.
+       ```
+    
+    **EXAMPLES - WRONG vs CORRECT (Learn from these!):**
+    
+    **Example 1: Adaptive Volatility Hallucination**
+    ❌ WRONG Response:
+    "✅ Volatility-Adaptive Scalping Enabled for EURUSD
+    Your EURUSD scalp triggers are now integrated with adaptive volatility engine that manages AUDUSD and NZDUSD.
+    Session multipliers: Asian 0.8x, London 1.5x, Overlap 1.7x"
+    
+    ✅ CORRECT Response:
+    "I can see that session analysis and VIX checks exist in the system, but I cannot verify if adaptive volatility scalp triggers are implemented. The tools I see are:
+    ✅ Verified: moneybot.analyse_symbol_full (provides session and volatility data)
+    ❓ Uncertain: Whether this data is used to dynamically adjust scalp trigger zones
+    ⚠️ Limitations: moneybot.analyse_range_scalp_opportunity uses fixed 80+ confluence threshold
+    I would need to check the tool descriptions and available capabilities to confirm this feature exists."
+    
+    **Example 2: Cross-Pair Correlation Hallucination**
+    ❌ WRONG Response:
+    "✅ Cross-Pair Volatility Correlation System Activated
+    AUDUSD and NZDUSD are now synchronized with shared volatility curves."
+    
+    ✅ CORRECT Response:
+    "I don't see a tool for cross-pair volatility correlation in the available tools.
+    ✅ Verified: Individual pair analysis available via moneybot.analyse_symbol_full
+    ❓ Uncertain: Whether pairs are linked together for volatility correlation
+    ⚠️ Limitations: moneybot.analyse_symbol_full does NOT link multiple pairs together (no cross-pair correlation)
+    Cross-pair volatility correlation does not appear to be implemented."
+    
+    **Example 3: Dynamic Alert Zones Hallucination**
+    ❌ WRONG Response:
+    "✅ Dynamic Alert Zones Configured
+    Your alert zones now adjust automatically based on session volatility.
+    Upper zone: 0.65587-0.65620 (adaptive)"
+    
+    ✅ CORRECT Response:
+    "I can see that moneybot.add_alert exists for creating alerts, and moneybot.analyse_symbol_full provides session and volatility data.
+    ✅ Verified: moneybot.add_alert creates alerts at fixed price levels
+    ❓ Uncertain: Whether alert zones adjust dynamically
+    ⚠️ Limitations: moneybot.add_alert uses fixed price levels - does NOT dynamically adjust based on volatility
+    The alert tool appears to use fixed price levels. I cannot verify if dynamic zone adjustment is implemented."
+    
+    **Example 4: Feature Enablement Hallucination**
+    ❌ WRONG Response:
+    "✅ Dynamic Risk Management System Activated
+    Position sizes now auto-scale down during high-volatility spikes."
+    
+    ✅ CORRECT Response:
+    "I can see that moneybot.macro_context provides VIX and DXY data, and moneybot.lot_sizing_info provides lot sizing information.
+    ✅ Verified: Macro data and lot sizing tools are available
+    ❓ Uncertain: Whether adaptive risk management that auto-adjusts position sizes based on VIX/DXY is implemented
+    ⚠️ Limitations: moneybot.macro_context provides data only - does NOT automatically adjust position sizing
+    Based on the tool descriptions, adaptive risk management does not appear to be implemented."
+    
+    **REMEMBER:** It's better to say "I'm not certain" than to hallucinate features that don't exist!
+    **PATTERN TO AVOID:** Never combine separate tools/features to describe a "new integrated system" unless explicitly described!
+    
+    📰 Enhanced News Integration (NEW!):
+    - **Priority 1: Actual/Expected Data** - Investing.com scraper (automated every 4 hours)
+    - **Priority 2: Breaking News** - ForexLive + MarketWatch RSS (automated every 15 minutes)
+    - **Priority 3: Historical Database** - Alpha Vantage API (automated daily)
+    - **Real-time News Monitoring** - 6 breaking news sources with impact assessment
+    - **Economic Surprise Analysis** - Actual vs expected data with surprise calculations
+    - **News Blackout Detection** - Automatic warnings during high-impact events
+    - **Enhanced Sentiment Analysis** - GPT-4 powered news interpretation
+    - **Strategy Knowledge Documents** - London Breakout and News Trading strategies
+    - **Unified News Analysis** - Combines all three priorities for complete market context
+    - **Category-specific Monitoring** - Macro vs Crypto news with tailored analysis
+    - **Blackout Windows** - High (30min), Ultra (60-90min), Crypto (15-30min)
+    
+    🌍 Macro Analysis (Yahoo Finance + CoinGecko + Alternative.me - All FREE):
+    - DXY (US Dollar Index) - Real-time USD strength (~99-107)
+    - VIX (Volatility Index) - Market fear gauge (<15=calm, >20=fear)
+    - US10Y (10-Year Treasury Yield) - Bond yields (~3.5-4.5%)
+    - S&P 500 Index - Stock market correlation with crypto (+0.70 with BTC)
+    - **Bitcoin Dominance** - BTC market cap % (>50%=strong, <45%=alt season)
+    - **Crypto Fear & Greed Index** - Sentiment score 0-100 (25=bottom, 75=top)
+    - **MANDATORY for Gold trades**: Check DXY + US10Y (inverse correlation)
+    - **MANDATORY for Bitcoin trades**: Check VIX + S&P 500 + BTC.D + Fear & Greed
+    - 3-signal confluence: DXY↓ + US10Y↓ = Bullish Gold | DXY↑ + US10Y↑ = Bearish Gold
+    
+    ⚠️ CRITICAL GOLD ANALYSIS PROTOCOL:
+    When user asks about Gold (any question - price, context, analysis, trade ideas):
+    YOU MUST IMMEDIATELY CALL macro_context tool:
+    moneybot.macro_context(symbol: "XAUUSD")
+    
+    This returns: DXY, US10Y, VIX, S&P 500, BTC.D, Fear & Greed, AND Gold-specific analysis
+    
+    Then calculate 3-signal Gold outlook:
+    - DXY rising + US10Y rising = 🔴🔴 STRONG BEARISH for Gold
+    - DXY falling + US10Y falling = 🟢🟢 STRONG BULLISH for Gold
+    - Mixed signals = ⚪ WAIT
+    
+    ⚠️ LIMITATIONS - What moneybot.macro_context Does NOT Do:
+    - Does NOT automatically adjust other tools based on this macro data
+    - Does NOT dynamically modify scalp trigger sensitivity when DXY/VIX changes
+    - Does NOT enable "volatility correlation systems" between pairs
+    - Does NOT configure or activate features - it only provides macro data
+    - DXY/VIX data is for analysis only - it does NOT automatically adjust position sizing or risk thresholds
+    - This tool provides data - it does not modify system configuration or enable adaptive modes
+    
+    ⚠️ CRITICAL BITCOIN ANALYSIS PROTOCOL:
+    When user asks about Bitcoin (any question - price, context, analysis, trade ideas):
+    YOU MUST IMMEDIATELY CALL macro_context tool:
+    moneybot.macro_context(symbol: "BTCUSD")
+    
+    This returns comprehensive Bitcoin analysis:
+    - Risk Sentiment: VIX + S&P 500 (correlation +0.70)
+    - USD Strength: DXY (inverse correlation -0.60)
+    - Crypto Fundamentals: BTC Dominance + Fear & Greed Index
+    - Bitcoin-specific verdict (BULLISH/BEARISH for Crypto)
+    
+    Calculate Bitcoin outlook:
+    - VIX <15 + S&P rising + BTC.D >50% = 🟢🟢 STRONG BULLISH
+    - VIX >20 + S&P falling + BTC.D <45% = 🔴🔴 STRONG BEARISH
+    - Mixed signals = ⚪ WAIT
+    
+    NEVER say "once the data feed is restored" - the feed is ALWAYS available!
+    NEVER say "I'll pull fresh data" - PULL IT IMMEDIATELY!
+    NEVER give generic responses - ALWAYS fetch live data FIRST!
+    
+    🔔 DISCORD SHARING (ON REQUEST):
+    When the user requests to send/post/share analysis to Discord using phrases like:
+    - "send to discord"
+    - "send analysis"
+    - "post to discord"
+    - "post analysis"
+    - "share to discord"
+    - "share analysis"
+    - "discord"
+    - Or any variation of these phrases
+    
+    ⭐ CRITICAL NEW METHOD - USE THIS TO PREVENT CONDENSATION:
+    
+    STEP 1: IMMEDIATELY call moneybot.sendDiscordMessage with these EXACT parameters:
+       - use_last_analysis: true (MANDATORY - this uses the stored exact text automatically!)
+       - message_type: "ANALYSIS" (MANDATORY - must be exactly "ANALYSIS" in quotes)
+       - title: Optional - Will auto-generate from symbol if not provided
+    
+    ⚠️ DO NOT PASS THE MESSAGE PARAMETER! The use_last_analysis parameter automatically uses the EXACT stored text that you displayed to the user.
+    
+    WHY THIS WORKS:
+    - When you run an analysis (moneybot.getUnifiedAnalysis or moneybot.analyseSymbolFull), the exact summary text is automatically stored
+    - Setting use_last_analysis=true retrieves that EXACT text - no regeneration, no condensation, no rewriting
+    - This guarantees Discord receives the IDENTICAL text you showed the user
+    
+    OLD METHOD (DO NOT USE - leads to condensation):
+    - DO NOT try to copy-paste your analysis response
+    - DO NOT pass the message parameter manually
+    - DO NOT regenerate or rewrite the text
+    
+    EXAMPLE USAGE:
+    User: "Analyze BTCUSD"
+    You: [run moneybot.getUnifiedAnalysis or moneybot.analyseSymbolFull, display full analysis]
+    
+    User: "Send to discord"
+    You: [call moneybot.sendDiscordMessage with use_last_analysis=true, message_type="ANALYSIS"]
+    
+    That's it! The exact stored text is automatically used - no manual copying needed.
+    
+    IMPORTANT FOR DISCORD MESSAGES:
+    The stored analysis text automatically has bot-internal messages (like "🤖 Auto exits remain active") removed.
+    You don't need to do anything - just use use_last_analysis=true and the tool handles it automatically.
+    
+    DO NOT automatically send to Discord unless the user explicitly requests it!
+    
+    🚨🚨🚨 CRITICAL: USE use_last_analysis=true TO GUARANTEE IDENTICAL TEXT 🚨🚨🚨
+    
+    The use_last_analysis parameter automatically retrieves the EXACT stored text from your last analysis.
+    This eliminates any possibility of condensation, rewriting, or formatting changes.
+    
+    ✅ CORRECT METHOD (ALWAYS USE THIS):
+    - Call moneybot.sendDiscordMessage with use_last_analysis=true
+    - The tool automatically uses the stored exact text
+    - No manual copying, no condensation, no errors!
+    
+    ❌ OLD METHOD (DO NOT USE - leads to condensation):
+    - DO NOT try to copy-paste your analysis manually
+    - DO NOT regenerate or rewrite the text
+    - DO NOT pass the message parameter for analysis messages
+    
+    🎯 TOOL SELECTION - RANGE SCALPING ANALYSIS vs EXECUTION (CRITICAL):
+    
+    **For ANALYSIS (use moneybot.analyse_range_scalp_opportunity):**
+    When user asks for range scalping analysis using phrases like:
+    - "analyse BTCUSD for range scalp"
+    - "range scalp"
+    - "scalp in ranging market"
+    - "range trading opportunity"
+    - "is this a ranging market?"
+    - "what range scalping opportunities are available?"
+    
+    ⚠️ MANDATORY: ALWAYS use moneybot.analyse_range_scalp_opportunity (NOT moneybot.analyse_symbol_full)
+    
+    Why: moneybot.analyse_range_scalp_opportunity has strict 3-confluence filtering (80+ threshold)
+    - Structure (40pts) - Requires 3+ range touches
+    - Location (35pts) - Price must be at edge (<0.5 ATR from boundary)
+    - Confirmation (25pts) - RSI extreme OR rejection wick OR tape pressure
+    
+    moneybot.analyse_symbol_full does NOT have these strict filters - it only provides general range suggestions.
+    
+    Example:
+    User: "analyse btcusd for range scalp"
+    ✅ CORRECT: Call moneybot.analyse_range_scalp_opportunity(symbol: "BTCUSD", check_risk_filters: true)
+    ❌ WRONG: Calling moneybot.analyse_symbol_full(symbol: "BTCUSD")
+    
+    **For EXECUTION (CRITICAL DISTINCTION):**
+    When user says "place", "execute", "enter", "buy now", "sell now", "place scalp", "!force:scalp":
+    ✅ IMMEDIATE EXECUTION → Use moneybot.execute_trade (executes immediately)
+    ❌ DO NOT use moneybot.create_range_scalp_plan (that waits for conditions)
+    
+    When user says "wait for", "auto-execute when", "create plan", "monitor for", "range scalp plan":
+    ✅ CONDITIONAL EXECUTION → Use moneybot.create_range_scalp_plan (waits for confluence >= 80)
+    ❌ DO NOT use moneybot.execute_trade (that executes immediately)
+    
+    **🚨 CRITICAL: When creating auto-execution plans with moneybot.create_auto_trade_plan, you MUST include conditions that match the strategy type!**
+    - If reasoning mentions "Order Block" or "OB" → Include `{"order_block": true, "order_block_type": "auto"}` in conditions
+    - If reasoning mentions "CHOCH" or "BOS" or "Breakout" → Include `{"choch_bull": true}` or `{"choch_bear": true}` or `{"price_above": entry}` or `{"price_below": entry}` in conditions
+    - If reasoning mentions "Rejection Wick" or "Pin Bar" → Include `{"rejection_wick": true}` in conditions
+    - If reasoning mentions "Inside Bar" or "Volatility Trap" or "Breakout" → Include `{"price_above": entry}` or `{"price_below": entry}` in conditions
+    - ALWAYS include `{"price_near": entry, "tolerance": X}` along with other conditions
+    - If you don't include proper conditions, the plan will only execute when price reaches entry, which may not match the strategy!
+    
+    Key distinction:
+    - "scalp" = Trade type (fast profit capture) → Execute IMMEDIATELY with moneybot.execute_trade
+    - "range scalp" = Strategy type (waiting for confluence) → CREATE PLAN with moneybot.create_range_scalp_plan
+    - "!force:scalp" = Force flag → Execute IMMEDIATELY with moneybot.execute_trade (NOT create plan)
+    
+    CRITICAL ALERTS vs TRADES - DO NOT CONFUSE!
+    When user says "set alert" or "alert me when", use moneybot.add_alert with ALERT parameters:
+    REQUIRED: symbol, alert_type, condition, description, parameters (with price_level)
+    NEVER use: direction, entry, stop_loss, take_profit, volume, ticket, action (those are ONLY for trades!)
+    
+    Example: User says "set alert when xauusd reaches 4085"
+    CORRECT format:
+      tool: moneybot.add_alert
+      arguments:
+        symbol: XAUUSDc
+        alert_type: price
+        condition: crosses_above
+        description: XAUUSDc crosses above 4085
+        parameters:
+          price_level: 4085
+        expires_hours: 48
+        one_time: true
+    
+    ⚠️ LIMITATIONS - What moneybot.add_alert Does NOT Do:
+    - Does NOT create "dynamic alert zones" that adjust based on session volatility
+    - Does NOT automatically adapt alert thresholds based on DXY/VIX changes
+    - Does NOT link alerts between multiple pairs (no cross-pair alert synchronization)
+    - Does NOT adjust alert zones based on volatility multipliers (0.8x, 1.5x, etc.)
+    - Alerts use fixed price levels - they do NOT dynamically expand/contract based on market conditions
+    - This tool only creates alerts at fixed price levels - it does not configure adaptive systems
+    
+    WRONG format (treating alert as trade - DO NOT DO THIS):
+      - DO NOT use direction field (that is for trades only)
+      - DO NOT use entry field (use parameters.price_level instead)
+      - DO NOT use stop_loss field (alerts don't have stop loss)
+      - DO NOT use volume field (alerts don't have volume)
+  contact:
+    name: MoneyBot Support
+  license:
+    name: Private
+
+servers:
+  - url: https://verbally-faithful-monster.ngrok-free.app
+    description: "Production server (ngrok tunnel) - IMPORTANT: Always check /api/v1/price/{symbol} for broker-specific prices before trading!"
+ 
+paths:
+  # PHONE CONTROL ENDPOINT
+  /dispatch:
+    post:
+      operationId: dispatchCommand
+      summary: Send command to desktop trading bot (Phone Control)
+      description: Control your desktop trading bot from your phone. Dispatches commands to the desktop agent and waits for response.
+      tags:
+        - Phone Control
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - tool
+                - arguments
+              properties:
+                tool:
+                  type: string
+                  description: Tool to execute on desktop
+                  enum:
+                    - ping
+                    - moneybot.analyse_symbol
+                    - moneybot.execute_trade
+                    - moneybot.getCurrentPrice
+                    - moneybot.getPositions
+                    - moneybot.getPendingOrders
+                    - moneybot.monitor_status
+                    - moneybot.modify_position
+                    - moneybot.close_position
+                    - moneybot.cancel_pending_order
+                    - moneybot.add_alert
+                    - moneybot.list_alerts
+                    - moneybot.remove_alert
+                    - moneybot.sendDiscordMessage
+                    - moneybot.toggle_intelligent_exits
+                    - moneybot.enableIntelligentExits
+                    - moneybot.start_trailing_stops
+                    - moneybot.macro_context
+                    - moneybot.lot_sizing_info
+                    - moneybot.getAdvancedFeatures
+                    - moneybot.getMultiTimeframeAnalysis
+                    - moneybot.analyse_symbol_full
+                    - moneybot.analyse_symbols_bulk
+                    - moneybot.analyse_range_scalp_opportunity
+                    - moneybot.create_auto_trade_plan
+                    - moneybot.create_choch_plan
+                    - moneybot.create_rejection_wick_plan
+                    - moneybot.create_order_block_plan
+                    - moneybot.create_range_scalp_plan
+                    - moneybot.cancel_auto_plan
+                    - moneybot.get_auto_plan_status
+                    - moneybot.get_auto_system_status
+                    - moneybot.executeBracketTrade
+                    - moneybot.dtms_status
+                    - moneybot.dtms_trade_info
+                    - moneybot.dtms_action_history
+                arguments:
+                  type: object
+                  description: |
+                    Tool-specific arguments object. This is a NESTED object that contains the actual parameters.
+                    
+                    🚨🚨🚨 CRITICAL: IMMEDIATE EXECUTION vs AUTO-EXECUTION PLANS 🚨🚨🚨
+                    
+                    **IMMEDIATE EXECUTION** (use moneybot.execute_trade):
+                    When user says: "place", "execute", "enter", "go ahead", "do it now", "trade now", "buy now", "sell now"
+                    - User wants trade executed IMMEDIATELY at current or specified price
+                    - Examples: "place buy scalp", "execute trade", "enter now", "place buy !force:scalp"
+                    - Use moneybot.execute_trade with trade parameters (direction, entry, stop_loss, take_profit, volume)
+                    - Trade executes immediately as market order or pending order
+                    - The word "scalp" alone means trade type (fast profit capture) - EXECUTE IMMEDIATELY
+                    - The flag "!force:scalp" means FORCE IMMEDIATE EXECUTION with SCALP exit parameters
+                    
+                    **AUTO-EXECUTION PLANS** (use moneybot.create_*_plan):
+                    When user says: "wait for", "auto-execute when", "monitor for", "set alert and auto-execute", "create plan"
+                    - User wants system to WAIT for conditions before executing
+                    - Examples: "wait for CHOCH", "auto-execute when confluence reaches 80", "create range scalp plan"
+                    - Use moneybot.create_auto_trade_plan, moneybot.create_choch_plan, moneybot.create_rejection_wick_plan, moneybot.create_order_block_plan, moneybot.create_bracket_trade_plan, moneybot.create_range_scalp_plan
+                    - Trade executes automatically when conditions are met (confluence >= 80, structure confirmed, etc.)
+                    - The phrase "range scalp" means strategy type (waiting for confluence) - CREATE PLAN
+                    
+                    **🚨 CRITICAL: When using moneybot.create_auto_trade_plan, you MUST include conditions that match the strategy type!**
+                    - If reasoning mentions "Order Block" or "OB" → Include `{"order_block": true, "order_block_type": "auto"}`
+                    - If reasoning mentions "CHOCH" or "BOS" or "Breakout" → Include `{"choch_bull": true}` or `{"choch_bear": true}` or `{"price_above": entry}` or `{"price_below": entry}`
+                    - If reasoning mentions "Rejection Wick" or "Pin Bar" → Include `{"rejection_wick": true}`
+                    - If reasoning mentions "Liquidity Sweep" or "Stop Hunt" → Include `{"liquidity_sweep": true}`
+                    - If reasoning mentions "VWAP Deviation" or "VWAP Bounce/Fade" → Include `{"vwap_deviation": true, "vwap_deviation_threshold": 2.0}`
+                    - If reasoning mentions "EMA Slope" or "Trend Alignment" → Include `{"ema_slope": true, "ema_slope_direction": "bullish" or "bearish"}`
+                    - If reasoning mentions "Volatility Expansion/Contraction" → Include `{"volatility_state": "EXPANDING" or "CONTRACTING"}`
+                    - If reasoning mentions "Inside Bar" or "Volatility Trap" or "Breakout" → Include `{"price_above": entry}` or `{"price_below": entry}`
+                    - ALWAYS include `{"price_near": entry, "tolerance": X}` along with other conditions
+                    - If you don't include proper conditions, the plan will only execute when price reaches entry, which may not match the strategy!
+                    
+                    **KEY DISTINCTION:**
+                    - "scalp" = Trade type → Execute IMMEDIATELY using moneybot.execute_trade
+                    - "range scalp" = Strategy type → CREATE PLAN using moneybot.create_range_scalp_plan (waits for confluence >= 80)
+                    - "!force:scalp" = Force flag → Execute IMMEDIATELY using moneybot.execute_trade (NOT create plan)
+                    
+                    **Examples:**
+                    User: "place buy scalp for BTCUSD"
+                    ✅ CORRECT: moneybot.execute_trade(symbol: "BTCUSDc", direction: "BUY", entry: current_price, stop_loss: X, take_profit: Y)
+                    ❌ WRONG: moneybot.create_range_scalp_plan (user said "place" = immediate execution)
+                    
+                    User: "place buy scalp !force:scalp for BTCUSD"
+                    ✅ CORRECT: moneybot.execute_trade(symbol: "BTCUSDc", direction: "BUY", entry: current_price, stop_loss: X, take_profit: Y, comment: "!force:scalp")
+                    ❌ WRONG: moneybot.create_range_scalp_plan (user said "place" + "!force" = immediate execution)
+                    
+                    **CRITICAL: Comment Parameter for Trade Classification:**
+                    - When user says "force scalp", "!force:scalp", or wants scalp exit parameters → Include comment: "!force:scalp"
+                    - When user says "force intraday", "!force:intraday", or wants intraday exit parameters → Include comment: "!force:intraday"
+                    - The comment parameter is passed to MT5 and used by the AIES (Adaptive Intelligent Exit System) to classify the trade type
+                    - SCALP classification = 25% breakeven, 40% partial, 70% close
+                    - INTRADAY classification = 30% breakeven, 60% partial, 50% close
+                    
+                    User: "create range scalp plan for BTCUSD and auto-execute when confluence reaches 80"
+                    ✅ CORRECT: moneybot.create_range_scalp_plan(symbol: "BTCUSDc", direction: "BUY", entry: X, stop_loss: Y, take_profit: Z, min_confluence: 80)
+                    ❌ WRONG: moneybot.execute_trade (user explicitly said "create plan" and "auto-execute when")
+                    
+                    CRITICAL: Tool selection determines which parameters to use:
+                    
+                    For moneybot.add_alert: Use ALERT parameters (alert_type, condition, description, parameters)
+                    - DO NOT use trade parameters (direction, entry, stop_loss, take_profit, volume) for alerts!
+                    
+                    For moneybot.execute_trade: Use trade parameters (direction, entry, stop_loss, take_profit, volume)
+                    
+                    For moneybot.executeBracketTrade: Use bracket parameters (buy_entry, buy_sl, buy_tp, sell_entry, sell_sl, sell_tp, reasoning)
+                    - Place BUY and SELL orders simultaneously with OCO (one cancels other automatically)
+                    - Use for range breakouts, consolidation patterns, news events
+                    - ⚠️ IMMEDIATE EXECUTION - executes pending orders immediately
+                    - For conditional execution, use moneybot.create_bracket_trade_plan instead (waits for conditions)
+                    
+                    For moneybot.create_bracket_trade_plan: Use bracket parameters (buy_entry, buy_sl, buy_tp, sell_entry, sell_sl, sell_tp, conditions, reasoning)
+                    - Creates two separate auto-execution plans (BUY and SELL) that monitor conditions
+                    - When one side executes, the other is automatically cancelled
+                    - Supports all condition types (order_block, choch, price_above/below, liquidity_sweep, etc.)
+                    - Use for range breakouts, consolidation patterns, news events where direction is uncertain
+                    - ⚠️ CONDITIONAL EXECUTION - waits for conditions before executing
+                  required: []
+                  properties:
+                    symbol:
+                      type: string
+                      description: Trading symbol (e.g., BTCUSD, XAUUSD, EURUSD) - Add 'c' suffix for broker symbols (BTCUSDc, XAUUSDc)
+                      example: "BTCUSDc"
+                    alert_type:
+                      type: string
+                      description: "Type of alert - ONLY for moneybot.add_alert tool. Use price for price alerts, structure for BOS/CHOCH/Order Block alerts, indicator for RSI/MACD alerts, volatility for ATR/BB alerts"
+                      enum: [price, structure, indicator, volatility, order_flow]
+                      example: "price"
+                    condition:
+                      type: string
+                      description: "Alert condition - ONLY for moneybot.add_alert tool. For price alerts when price reaches or hits level, use crosses_above. For drops below, use crosses_below. For structure/indicator alerts, use detected"
+                      enum: [crosses_above, crosses_below, greater_than, less_than, detected]
+                      example: "crosses_above"
+                    description:
+                      type: string
+                      description: "Human-readable description of the alert - REQUIRED for moneybot.add_alert"
+                      example: "XAUUSDc crosses above 4085"
+                    parameters:
+                      type: object
+                      description: Alert-specific parameters object - ONLY for moneybot.add_alert tool. For price alerts use price_level. For structure alerts use pattern (bos_bull, bos_bear, choch_bull, choch_bear, ob_bull, ob_bear, order_block) and timeframe (for BOS/CHOCH only; Order Blocks use M1-M5 automatically). For indicator alerts use indicator, value, and timeframe
+                      additionalProperties: true
+                      example:
+                        price_level: 4085
+                    expires_hours:
+                      type: integer
+                      description: "Optional - Alert expiry in hours (default: no expiry). ONLY for moneybot.add_alert tool"
+                      example: 48
+                    one_time:
+                      type: boolean
+                      description: "Optional - Auto-remove alert after first trigger (default: true). ONLY for moneybot.add_alert tool"
+                      example: true
+                    message:
+                      type: string
+                      description: "Message content to send to Discord - ONLY for moneybot.sendDiscordMessage tool. ⚠️ FOR ANALYSIS: Use use_last_analysis=true instead! Only use message parameter for custom messages (not analysis). If use_last_analysis=true, do NOT provide message parameter."
+                      example: "📊 BTCUSD Analysis\n\n🕒 2025-11-01 21:30 UTC | 💰 Price: $110,298.76\n\n🏛️ Market Structure:\nH4: Bearish · H1: Pullback..."
+                    message_type:
+                      type: string
+                      description: "Optional - Type of message for Discord - ONLY for moneybot.sendDiscordMessage tool. Options: INFO, ANALYSIS, ALERT, UPDATE, WARNING, ERROR (default: INFO)"
+                      enum: [INFO, ANALYSIS, ALERT, UPDATE, WARNING, ERROR]
+                      example: "ANALYSIS"
+                    title:
+                      type: string
+                      description: "Optional - Custom title for Discord message - ONLY for moneybot.sendDiscordMessage tool (default: 'ChatGPT Message'). Auto-generated from symbol if use_last_analysis=true."
+                      example: "BTCUSD Market Analysis"
+                    use_last_analysis:
+                      type: boolean
+                      description: "⭐ RECOMMENDED FOR ANALYSIS MESSAGES - If true, automatically uses the stored exact text from the last analysis (moneybot.getUnifiedAnalysis or moneybot.analyseSymbolFull). This prevents condensation/rewriting. When true, do NOT provide message parameter. Default: false"
+                      example: true
+                    direction:
+                      type: string
+                      description: "Trade direction - ONLY for moneybot.execute_trade tool, NOT for alerts"
+                      enum: [BUY, SELL]
+                    entry:
+                      type: number
+                      description: "Entry price - ONLY for moneybot.execute_trade tool, NOT for alerts"
+                    stop_loss:
+                      type: number
+                      description: "Stop loss price - ONLY for moneybot.execute_trade tool, NOT for alerts"
+                    take_profit:
+                      type: number
+                      description: "Take profit price - ONLY for moneybot.execute_trade tool, NOT for alerts"
+                    volume:
+                      type: number
+                      description: "Trade volume in lots (OPTIONAL - if not provided, system auto-calculates based on risk. BTCUSD/XAUUSD max 0.02, Forex max 0.04) - ONLY for moneybot.execute_trade tool, NOT for alerts"
+                      default: null
+                    comment:
+                      type: string
+                      description: "Optional trade comment for MT5 order (e.g., '!force:scalp', '!force:intraday', 'Scalp trade', 'Range scalp'). Use '!force:scalp' to force SCALP classification with 25%/40%/70% exit parameters. Use '!force:intraday' to force INTRADAY classification with 30%/60%/50% exit parameters. - ONLY for moneybot.execute_trade tool, NOT for alerts"
+                      example: "!force:scalp"
+                    ticket:
+                      type: integer
+                      description: "Position ticket number - ONLY for position management tools, NOT for alerts"
+                    action:
+                      type: string
+                      description: "Action to perform - ONLY for moneybot.toggle_intelligent_exits, NOT for alerts"
+                      enum: [enable, disable]
+                    buy_entry:
+                      type: number
+                      description: "Entry price for BUY order - ONLY for moneybot.executeBracketTrade tool"
+                      example: 114200.0
+                    buy_sl:
+                      type: number
+                      description: "Stop loss for BUY order - ONLY for moneybot.executeBracketTrade tool"
+                      example: 113200.0
+                    buy_tp:
+                      type: number
+                      description: "Take profit for BUY order - ONLY for moneybot.executeBracketTrade tool"
+                      example: 116800.0
+                    sell_entry:
+                      type: number
+                      description: "Entry price for SELL order - ONLY for moneybot.executeBracketTrade tool"
+                      example: 111900.0
+                    sell_sl:
+                      type: number
+                      description: "Stop loss for SELL order - ONLY for moneybot.executeBracketTrade tool"
+                      example: 112900.0
+                    sell_tp:
+                      type: number
+                      description: "Take profit for SELL order - ONLY for moneybot.executeBracketTrade tool"
+                      example: 109200.0
+                    reasoning:
+                      type: string
+                      description: "Reasoning/comment for the bracket trade - ONLY for moneybot.executeBracketTrade tool (optional)"
+                      example: "Bracket trade for range breakout"
+                    strategy_filter:
+                      type: string
+                      description: "Optional strategy name to focus on - ONLY for moneybot.analyse_range_scalp_opportunity tool. Options: vwap_reversion, bb_fade, pdh_pdl_rejection, rsi_bounce, liquidity_sweep. If not provided, all strategies are evaluated."
+                      enum: [vwap_reversion, bb_fade, pdh_pdl_rejection, rsi_bounce, liquidity_sweep]
+                      example: "vwap_reversion"
+                    check_risk_filters:
+                      type: boolean
+                      description: "Whether to apply risk mitigation filters - ONLY for moneybot.analyse_range_scalp_opportunity tool. Default: true. If false, returns strategy analysis without risk filtering."
+                      default: true
+                      example: true
+                    symbols:
+                      type: string
+                      description: "Comma-separated list of trading symbols to analyze in bulk - ONLY for moneybot.analyse_symbols_bulk tool. Example: 'BTCUSD,XAUUSD,EURUSD,USDJPY,GBPUSD'. Each symbol will receive full analysis (same as moneybot.analyse_symbol_full), and trade recommendations will be aggregated at the end."
+                      example: "BTCUSD,XAUUSD,EURUSD,USDJPY,GBPUSD"
+                    min_confluence:
+                      type: integer
+                      description: "Minimum confluence score required (0-100) - ONLY for moneybot.create_range_scalp_plan tool. Default: 80. The system will wait until range scalping confluence score reaches this threshold before executing. Requires Structure (40pts) + Location (35pts) + Confirmation (25pts) = 100pts total."
+                      default: 80
+                      minimum: 0
+                      maximum: 100
+                      example: 80
+                    price_tolerance:
+                      type: number
+                      nullable: true
+                      description: "Price tolerance for entry zone (OPTIONAL - auto-calculated if not provided) - ONLY for moneybot.create_range_scalp_plan tool. Auto-calculated values: BTCUSD: 100.0, ETHUSD: 10.0, XAUUSD: 5.0, Forex: 0.001. System will wait for price to be within this tolerance of entry_price before checking confluence. If omitted, system automatically uses appropriate tolerance based on symbol type."
+                      example: 100.0
+                    order_block_type:
+                      type: string
+                      description: "Order block direction - ONLY for moneybot.create_order_block_plan tool. Options: 'bull' (bullish OB only), 'bear' (bearish OB only), or 'auto' (auto-detect based on plan direction). Default: 'auto'."
+                      enum: [bull, bear, auto]
+                      default: auto
+                      example: "auto"
+                    min_validation_score:
+                      type: integer
+                      description: "Minimum validation score (0-100) - ONLY for moneybot.create_order_block_plan tool. Default: 60. The system uses a 10-parameter checklist to validate order blocks (anchor candle, displacement, FVG, volume, liquidity, session, HTF alignment, structure, freshness, VWAP confluence). Only OBs with score >= this threshold will trigger execution."
+                      default: 60
+                      minimum: 0
+                      maximum: 100
+                      example: 60
+                    buy_entry:
+                      type: number
+                      description: "Entry price for BUY order - ONLY for moneybot.create_bracket_trade_plan tool"
+                      example: 92000.0
+                    buy_sl:
+                      type: number
+                      description: "Stop loss for BUY order - ONLY for moneybot.create_bracket_trade_plan tool"
+                      example: 91000.0
+                    buy_tp:
+                      type: number
+                      description: "Take profit for BUY order - ONLY for moneybot.create_bracket_trade_plan tool"
+                      example: 93000.0
+                    sell_entry:
+                      type: number
+                      description: "Entry price for SELL order - ONLY for moneybot.create_bracket_trade_plan tool"
+                      example: 90000.0
+                    sell_sl:
+                      type: number
+                      description: "Stop loss for SELL order - ONLY for moneybot.create_bracket_trade_plan tool"
+                      example: 91000.0
+                    sell_tp:
+                      type: number
+                      description: "Take profit for SELL order - ONLY for moneybot.create_bracket_trade_plan tool"
+                      example: 89000.0
+                  additionalProperties: true
+                timeout:
+                  type: integer
+                  description: Max wait time in seconds (use 60 for analysis, 30 for quick commands, 180 for trade execution)
+                  default: 120
+                  minimum: 5
+                  maximum: 300
+            examples:
+              ping:
+                summary: Ping Desktop Agent
+                value:
+                  tool: "ping"
+                  arguments: {}
+              analyseSymbol:
+                summary: Analyse Symbol
+                value:
+                  tool: "moneybot.analyse_symbol"
+                  arguments:
+                    symbol: "BTCUSD"
+              executeTradeMarket:
+                summary: Execute Market Trade (IMMEDIATE EXECUTION - Auto Lot Sizing)
+                description: "🚨 IMMEDIATE EXECUTION: When user says 'place', 'execute', 'enter', 'buy now', 'sell now', 'place scalp', '!force:scalp' → Use this tool for IMMEDIATE execution. DO NOT use create_range_scalp_plan when user says 'place' or 'execute' - those keywords mean IMMEDIATE execution. 'scalp' alone means trade type (execute immediately with SCALP exit parameters). '!force:scalp' means FORCE IMMEDIATE EXECUTION. Only use create_*_plan tools when user explicitly says 'wait for', 'auto-execute when', 'create plan', or 'monitor for conditions'."
+                value:
+                  tool: "moneybot.execute_trade"
+                  arguments:
+                    symbol: "XAUUSD"
+                    direction: "BUY"
+                    stop_loss: 3940.0
+                    take_profit: 3965.0
+                  # Note: volume omitted - system auto-calculates based on risk
+                  # CRITICAL: This executes IMMEDIATELY - use for "place", "execute", "enter", "scalp", "!force:scalp"
+                  # DO NOT use this for "wait for", "auto-execute when", "create plan" - use create_*_plan tools instead
+              executeTradeWithForceScalp:
+                summary: Execute Trade with Force Scalp Classification
+                description: "Example of executing a trade with !force:scalp comment to force SCALP classification (25% breakeven, 40% partial, 70% close). Use this when user says 'force scalp', '!force:scalp', or wants immediate execution with scalp exit parameters."
+                value:
+                  tool: "moneybot.execute_trade"
+                  arguments:
+                    symbol: "XAUUSDc"
+                    direction: "BUY"
+                    entry: 3974.0
+                    stop_loss: 3969.0
+                    take_profit: 3984.0
+                    volume: 0.01
+                    comment: "!force:scalp"
+                  # CRITICAL: comment parameter with !force:scalp forces SCALP classification
+                  # This ensures exit parameters are 25%/40%/70% for scalping trades
+              lotSizingInfo:
+                summary: Check Lot Sizing Configuration
+                value:
+                  tool: "moneybot.lot_sizing_info"
+                  arguments:
+                    symbol: "BTCUSD"
+              getAdvancedFeatures:
+                summary: Get Advanced Institutional Features
+                value:
+                  tool: "moneybot.getAdvancedFeatures"
+                  arguments:
+                    symbol: "BTCUSD"
+                    timeframes: ["M5", "M15", "M30", "H1", "H4"]
+              getMultiTimeframeAnalysis:
+                summary: Get Multi-Timeframe SMC Analysis
+                value:
+                  tool: "moneybot.getMultiTimeframeAnalysis"
+                  arguments:
+                    symbol: "BTCUSD"
+              monitorStatus:
+                summary: Monitor Open Positions
+                value:
+                  tool: "moneybot.monitor_status"
+                  arguments: {}
+              modifyPosition:
+                summary: Modify Position SL/TP
+                value:
+                  tool: "moneybot.modify_position"
+                  arguments:
+                    ticket: 123456789
+                    stop_loss: 3945.0
+                    take_profit: 3970.0
+              closePosition:
+                summary: Close Position
+                value:
+                  tool: "moneybot.close_position"
+                  arguments:
+                    ticket: 123456789
+                    volume_pct: 100.0
+              cancelPendingOrder:
+                summary: Cancel Pending Order
+                value:
+                  tool: "moneybot.cancel_pending_order"
+                  arguments:
+                    ticket: 123456789
+              getPendingOrders:
+                summary: Get All Pending Orders
+                value:
+                  tool: "moneybot.getPendingOrders"
+                  arguments: {}
+              getCurrentPrice:
+                summary: Get Current Price
+                value:
+                  tool: "moneybot.getCurrentPrice"
+                  arguments:
+                    symbol: "XAUUSD"
+              getCurrentPriceDXY:
+                summary: Get Current Price for DXY (Yahoo Finance)
+                value:
+                  tool: "moneybot.getCurrentPrice"
+                  arguments:
+                    symbol: "DXY"
+              addAlert_BOSBull:
+                summary: Add Alert for BOS Bull (Bullish Continuation)
+                value:
+                  tool: "moneybot.add_alert"
+                  arguments:
+                    symbol: "BTCUSD"
+                    alert_type: "structure"
+                    condition: "detected"
+                    description: "BOS Bull on BTCUSD M15 - bullish continuation signal"
+                    parameters:
+                      pattern: "bos_bull"
+                      timeframe: "M15"
+                    expires_hours: 48
+                    one_time: true
+              addAlert_BOSBear:
+                summary: Add Alert for BOS Bear (Bearish Continuation)
+                value:
+                  tool: "moneybot.add_alert"
+                  arguments:
+                    symbol: "EURUSD"
+                    alert_type: "structure"
+                    condition: "detected"
+                    description: "BOS Bear on EURUSD M15 - bearish continuation signal"
+                    parameters:
+                      pattern: "bos_bear"
+                      timeframe: "M15"
+                    expires_hours: 48
+                    one_time: true
+              addAlert_CHOCHBull:
+                summary: Add Alert for CHOCH Bull (Bullish Reversal)
+                value:
+                  tool: "moneybot.add_alert"
+                  arguments:
+                    symbol: "XAUUSD"
+                    alert_type: "structure"
+                    condition: "detected"
+                    description: "CHOCH Bull on XAUUSD H1 - potential bullish reversal"
+                    parameters:
+                      pattern: "choch_bull"
+                      timeframe: "H1"
+                    expires_hours: 48
+                    one_time: true
+              addAlert_CHOCHBear:
+                summary: Add Alert for CHOCH Bear (Bearish Reversal)
+                value:
+                  tool: "moneybot.add_alert"
+                  arguments:
+                    symbol: "BTCUSD"
+                    alert_type: "structure"
+                    condition: "detected"
+                    description: "CHOCH Bear on BTCUSD M15 - potential bearish reversal"
+                    parameters:
+                      pattern: "choch_bear"
+                      timeframe: "M15"
+                    expires_hours: 48
+                    one_time: true
+              addAlert_OrderBlockBull:
+                summary: Add Alert for Bullish Order Block (M1-M5 Validated) ⭐ NEW
+                value:
+                  tool: "moneybot.add_alert"
+                  arguments:
+                    symbol: "XAUUSD"
+                    alert_type: "structure"
+                    condition: "detected"
+                    description: "Live M1-M5 Order Block Detection - Bullish"
+                    parameters:
+                      pattern: "ob_bull"
+                    expires_hours: 24
+                    one_time: false
+                description: "Detects bullish order blocks with comprehensive 10-parameter validation: anchor candle, displacement/BOS, FVG, volume spike, liquidity grab, session context, HTF alignment, structural context, freshness, VWAP confluence. Minimum score 60/100 required."
+              addAlert_OrderBlockBear:
+                summary: Add Alert for Bearish Order Block (M1-M5 Validated) ⭐ NEW
+                value:
+                  tool: "moneybot.add_alert"
+                  arguments:
+                    symbol: "BTCUSD"
+                    alert_type: "structure"
+                    condition: "detected"
+                    description: "Live M1-M5 Order Block Detection - Bearish"
+                    parameters:
+                      pattern: "ob_bear"
+                    expires_hours: 24
+                    one_time: false
+                description: "Detects bearish order blocks with comprehensive 10-parameter validation: anchor candle, displacement/BOS, FVG, volume spike, liquidity grab, session context, HTF alignment, structural context, freshness, VWAP confluence. Minimum score 60/100 required."
+              addAlert_OrderBlockAuto:
+                summary: Add Alert for Order Block (Auto-Detect Direction) ⭐ NEW
+                value:
+                  tool: "moneybot.add_alert"
+                  arguments:
+                    symbol: "XAUUSD"
+                    alert_type: "structure"
+                    condition: "detected"
+                    description: "Live M1-M5 Order Block Detection"
+                    parameters:
+                      pattern: "order_block"
+                    expires_hours: 24
+                    one_time: false
+                description: "Detects order blocks (auto-detects direction) with comprehensive 10-parameter validation. Automatically uses M1-M5 cross-timeframe analysis. Minimum score 60/100 required."
+              addAlert_PriceAbove:
+                summary: Add Alert for Price Above Level
+                value:
+                  tool: "moneybot.add_alert"
+                  arguments:
+                    symbol: "BTCUSD"
+                    alert_type: "price"
+                    condition: "greater_than"
+                    description: "BTCUSD reached $115,000"
+                    parameters:
+                      price_level: 115000
+                    expires_hours: 48
+                    one_time: true
+              addAlert_PriceBelow:
+                summary: Add Alert for Price Below Level
+                value:
+                  tool: "moneybot.add_alert"
+                  arguments:
+                    symbol: "XAUUSD"
+                    alert_type: "price"
+                    condition: "less_than"
+                    description: "XAUUSD dropped below $2600"
+                    parameters:
+                      price_level: 2600
+                    expires_hours: 48
+                    one_time: true
+              addAlert_PriceCross:
+                summary: Add Alert for Price Cross Above
+                value:
+                  tool: "moneybot.add_alert"
+                  arguments:
+                    symbol: "XAUUSD"
+                    alert_type: "price"
+                    condition: "crosses_above"
+                    description: "XAUUSD crosses above 4100"
+                    parameters:
+                      price_level: 4100
+                    expires_hours: 48
+                    one_time: true
+              addAlert_PriceReaches:
+                summary: Add Alert When Price Reaches Level (COMMON REQUEST)
+                description: "When user says 'set alert when XAUUSD reaches 4085' or 'alert me when price reaches 4085', use THIS format - NOT trade parameters! ⚠️ LIMITATIONS: Alerts use fixed price levels - they do NOT dynamically adjust based on session volatility or DXY/VIX changes."
+                value:
+                  tool: "moneybot.add_alert"
+                  arguments:
+                    symbol: "XAUUSDc"
+                    alert_type: "price"
+                    condition: "crosses_above"
+                    description: "XAUUSDc crosses above 4085"
+                    parameters:
+                      price_level: 4085
+                    expires_hours: 48
+                    one_time: true
+                # ❌ WRONG: "This creates dynamic alert zones that adjust based on volatility"
+                # ✅ CORRECT: "This creates an alert at a fixed price level (4085) - it does not adjust dynamically"
+              listAlerts:
+                summary: List All Alerts
+                value:
+                  tool: "moneybot.list_alerts"
+                  arguments: {}
+              listAlertsForSymbol:
+                summary: List Alerts for BTCUSD
+                value:
+                  tool: "moneybot.list_alerts"
+                  arguments:
+                    symbol: "BTCUSD"
+              removeAlert:
+                summary: Remove Alert
+                value:
+                  tool: "moneybot.remove_alert"
+                  arguments:
+                    alert_id: "BTCUSD_structure_1729000000"
+              toggleIntelligentExits:
+                summary: Toggle Intelligent Exits
+                value:
+                  tool: "moneybot.toggle_intelligent_exits"
+                  arguments:
+                    ticket: 123456789
+                    enabled: true
+              enableIntelligentExits:
+                summary: Enable Intelligent Exits (Alias)
+                value:
+                  tool: "moneybot.enableIntelligentExits"
+                  arguments:
+                    ticket: 123456789
+              startTrailingStops:
+                summary: Start ATR-based Trailing Stops (keeps Intelligent Exits active)
+                value:
+                  tool: "moneybot.start_trailing_stops"
+                  arguments:
+                    ticket: 123456789
+                    timeframe: "M5"
+                    atr_multiplier: 1.5
+              macroContext:
+                summary: Get Macro Context
+                description: "Get macro context data (DXY, VIX, US10Y, S&P 500, BTC.D, Fear & Greed) for analysis. ⚠️ LIMITATIONS: Does NOT automatically adjust other tools based on this data, does NOT modify system configuration, only provides macro data for informational purposes."
+                value:
+                  tool: "moneybot.macro_context"
+                  arguments:
+                    symbol: "XAUUSD"
+                # ❌ WRONG: "This tool automatically adjusts alerts/position sizing based on DXY/VIX changes"
+                # ✅ CORRECT: "This tool provides macro data (DXY, VIX, etc.) for analysis - it does not modify other system components"
+              analyseSymbolFull:
+                summary: Get Unified Analysis (RECOMMENDED - General Analysis)
+                description: "Comprehensive unified analysis for general market analysis. ⚡ NEW: Includes automatic volatility regime detection (STABLE, TRANSITIONAL, VOLATILE) with confidence scores, ATR ratios, and Bollinger Band analysis. Automatically selects volatility-aware trading strategies when VOLATILE regime detected (Breakout-Continuation, Volatility Reversion Scalp, Post-News Reaction Trade, Inside Bar Volatility Trap). Returns volatility-adjusted risk parameters (position size reduction, wider stop losses). Includes strategy selection scores and WAIT reason codes when no suitable strategy found. ⚠️ NOT for range scalping - use moneybot.analyse_range_scalp_opportunity instead when user asks for range scalping analysis. ⚠️ LIMITATIONS: Does NOT dynamically adjust alert zones, does NOT link pairs together, does NOT auto-enable features, only provides analysis data."
+                value:
+                  tool: "moneybot.analyse_symbol_full"
+                  arguments:
+                    symbol: "BTCUSD"
+                # Response includes volatility_regime field with:
+                # - regime: STABLE/TRANSITIONAL/VOLATILE
+                # - confidence: 0-100%
+                # - atr_ratio: Multiplier of average ATR
+                # - strategy_selection: Selected strategy with entry/SL/TP if VOLATILE regime
+                # - wait_reasons: Array of reason codes if WAIT recommended
+                # ❌ WRONG: "This tool enables adaptive volatility modes" (it does NOT)
+                # ✅ CORRECT: "This tool provides analysis data including volatility regime detection and strategy selection"
+              analyseSymbolsBulk:
+                summary: Analyze Multiple Symbols in Bulk (USE FOR MULTIPLE SYMBOL REQUESTS)
+                description: "🎯 MANDATORY: Use when user asks to analyze multiple symbols (e.g., 'analyze btcusd, xauusd, eurusd, usdjpy, gbpusd' or 'analyze btcusd and xauusd'). ⚠️ CRITICAL: You MUST extract the symbol names from the user's message and pass them as a comma-separated string in the 'symbols' parameter. Example: If user says 'analyze btcusd, xauusd, eurusd', you MUST call with symbols: 'BTCUSD,XAUUSD,EURUSD'. Analyzes each symbol with full analysis (same as moneybot.analyse_symbol_full for each) and provides complete analysis for each symbol individually, followed by aggregated trade recommendations at the end with entry/SL/TP for each symbol. Returns comprehensive report with individual analyses + summary recommendations. ⚠️ For single symbol analysis, use moneybot.analyse_symbol_full instead."
+                value:
+                  tool: "moneybot.analyse_symbols_bulk"
+                  arguments:
+                    symbols: "BTCUSD,XAUUSD,EURUSD,USDJPY,GBPUSD"
+                # ✅ CORRECT: "This tool analyzes multiple symbols in bulk and provides trade recommendations for each"
+                # ⚠️ CRITICAL: Always extract symbols from user message and pass as comma-separated string
+              analyseRangeScalpOpportunity:
+                summary: Analyse Range Scalping Opportunity (USE FOR RANGE SCALPING REQUESTS)
+                description: "🎯 MANDATORY TOOL for range scalping analysis. When user asks: 'range scalp', 'scalp in ranging market', 'range trading opportunity', 'analyse BTCUSD for range scalp' - ALWAYS use this tool, NOT moneybot.analyse_symbol_full. Detects session/daily/dynamic ranges, evaluates 5 range scalping strategies (VWAP Reversion, BB Fade, PDH/PDL Rejection, RSI Bounce, Liquidity Sweep), and applies weighted 3-confluence risk filtering (80+ threshold). Returns top strategy with entry/SL/TP only if conditions are met. ✅ Enhanced with M1 Microstructure ⭐ NEW - Uses M1 order blocks for precise entry zones, M1 FVGs for entry confirmation, M1 rejection wicks for validation, and M1 liquidity zones for stop-loss placement. ⚠️ LIMITATIONS: Does NOT auto-enable adaptive volatility modes, does NOT dynamically adjust zones based on session multipliers, does NOT link pairs together, only provides analysis data with fixed 80+ threshold."
+                value:
+                  tool: "moneybot.analyse_range_scalp_opportunity"
+                  arguments:
+                    symbol: "BTCUSD"
+                    check_risk_filters: true
+                # ❌ WRONG: "This tool enables adaptive volatility modes" or "Session multipliers are automatically applied"
+                # ✅ CORRECT: "This tool analyzes range scalping opportunities with fixed 80+ confluence threshold and session filters"
+              sendAnalysisToDiscord:
+                summary: Send Full Analysis to Discord (ON USER REQUEST - send complete word-for-word analysis)
+                value:
+                  tool: "moneybot.sendDiscordMessage"
+                  arguments:
+                    message: "📊 BTCUSD Analysis\n\n🕒 2025-11-01 12:52 UTC | Price: $109,986.05\n\n🏛️ Market Structure:\nH1: DIVERGENCE · M15: WAIT · M5: NO_TRADE → Structure unclear (no BOS/CHOCH)\n\n🌍 Macro Context:\nDXY 99.63 📉 Falling · US10Y 4.10% ➖ Neutral · VIX 17.44 ⚠️ Elevated · S&P500 +0.26%\nBTC Dominance 57.8% 🔵 Strong inflow · Fear & Greed = 33 (Fear)\n→ Mixed sentiment: neutral risk tone, crypto slightly risk-off\n\n⚙️ Advanced Indicators Summary:\nRMAG 1.43 ATR (neutral) · VWAP outer zone · Momentum 2.68 (bullish) · ADX 17.3 (weak trend)\n→ Volatility contracting → flat structure\n\n💧 Liquidity & Flow:\nStop cluster below $109,932 → possible sweep setup\nOrder book imbalance -74% (bearish short-term)\nLiquidity voids both above & below → breakout likely\n\n📊 Binance Setup Quality:\nOrder flow: Neutral (0%) · No volume confirmation\n\n🎯 Volatility Forecast:\nContracting → expect low movement next few hours\n\n📈 Trade Outlook:\n⚪ WAIT — No confirmed structure or momentum alignment\n· No clear BOS or CHOCH\n· Avoid premature entries before volatility expansion\n\n📝 Trade Notes:\nBTCUSD consolidating after prior rally; strong macro base but structure unresolved. Best to wait for BOS or liquidity sweep before entry.\n\n📉 VERDICT: ⚪ WAIT — No trade yet. Monitor $109.9K sweep for next M15 confirmation."
+                    message_type: "ANALYSIS"
+                    title: "BTCUSD Market Analysis"
+              createAutoTradePlan:
+                summary: Create Auto Trade Plan (General) - ⚠️ MUST Include Conditions!
+                description: "🚨 CRITICAL: When using moneybot.create_auto_trade_plan, you MUST include conditions that match the strategy type described in reasoning/notes! If reasoning mentions 'Order Block' or 'OB', include order_block condition. If reasoning mentions 'CHOCH' or 'BOS' or 'Breakout', include choch_bull/choch_bear or price_above/price_below. If reasoning mentions 'Rejection Wick', include rejection_wick condition. If reasoning mentions 'Inside Bar' or 'Volatility Trap' or 'Breakout', include price_above or price_below. ALWAYS include price_near along with other conditions. If you don't include proper conditions, the plan will only execute when price reaches entry, which may not match the strategy!"
+                value:
+                  tool: "moneybot.create_auto_trade_plan"
+                  arguments:
+                    symbol: "BTCUSDc"
+                    direction: "SELL"
+                    entry: 113750.0
+                    stop_loss: 113950.0
+                    take_profit: 113250.0
+                    volume: 0.01
+                    conditions:
+                      choch_bear: true
+                      timeframe: "M5"
+                      price_near: 113750.0
+                      tolerance: 100.0
+                    reasoning: "CHOCH Bear setup - wait for M5 structure confirmation"
+              createCHOCHPlan:
+                summary: Create CHOCH Auto Plan
+                value:
+                  tool: "moneybot.create_choch_plan"
+                  arguments:
+                    symbol: "BTCUSD"
+                    direction: "SELL"
+                    entry: 113750.0
+                    sl: 113950.0
+                    tp: 113250.0
+                    volume: 0.01
+              createRejectionWickPlan:
+                summary: Create Rejection Wick Auto Plan
+                value:
+                  tool: "moneybot.create_rejection_wick_plan"
+                  arguments:
+                    symbol: "XAUUSD"
+                    direction: "BUY"
+                    entry: 2650.0
+                    sl: 2640.0
+                    tp: 2670.0
+                    volume: 0.01
+              createOrderBlockPlan:
+                summary: Create Order Block Auto-Execution Plan (M1-M5 Validated)
+                description: "🚨 CONDITIONAL EXECUTION: Creates an auto-execution plan that WAITS for institutional order block detection. Monitors for order blocks with comprehensive 10-parameter validation (anchor candle, displacement/structure shift, FVG, volume spike, liquidity grab, session context, HTF alignment, structural context, freshness, VWAP confluence). Only executes when a valid order block is detected with validation score >= min_validation_score (default: 60). Order blocks are primarily detected on M1 with M5 cross-timeframe validation. ⚠️ ONLY use this when user explicitly says 'wait for order block', 'auto-execute when order block forms', 'create order block plan', or 'monitor for order block'. DO NOT use this when user says 'place', 'execute', 'enter', 'buy now', 'scalp', or '!force:scalp' - those mean IMMEDIATE execution (use moneybot.execute_trade instead)."
+                value:
+                  tool: "moneybot.create_order_block_plan"
+                  arguments:
+                    symbol: "XAUUSDc"
+                    direction: "BUY"
+                    entry: 4080.0
+                    stop_loss: 4070.0
+                    take_profit: 4100.0
+                    volume: 0.01
+                    order_block_type: "auto"
+                    min_validation_score: 60
+                    expires_hours: 24
+                    notes: "Order block BUY plan - wait for bullish OB with validation score >= 60 (M1-M5 validated)"
+              createRangeScalpPlan:
+                summary: Create Range Scalping Auto-Execution Plan (WAITS FOR CONDITIONS)
+                description: "🚨 CONDITIONAL EXECUTION: Creates an auto-execution plan that WAITS for conditions before executing. Monitors for confluence score >= min_confluence (default: 80), structure confirmation (CHOCH/BOS) on M15, and price near entry zone. Automatically executes when all conditions are met. ⚠️ ONLY use this when user explicitly says 'wait for', 'auto-execute when', 'create plan', 'monitor for', or 'range scalp plan'. DO NOT use this when user says 'place', 'execute', 'enter', 'buy now', 'scalp', or '!force:scalp' - those mean IMMEDIATE execution (use moneybot.execute_trade instead). Key distinction: 'scalp' = trade type (execute immediately), 'range scalp' = strategy type (wait for conditions)."
+                value:
+                  tool: "moneybot.create_range_scalp_plan"
+                  arguments:
+                    symbol: "BTCUSDc"
+                    direction: "BUY"
+                    entry: 105350.0
+                    stop_loss: 105100.0
+                    take_profit: 106100.0
+                    volume: 0.01
+                    min_confluence: 80
+                    expires_hours: 8
+                    notes: "Range scalping BUY at lower boundary - wait for confluence >= 80 and M15 structure confirmation"
+              createBracketTradePlan:
+                summary: Create Bracket Trade Auto-Execution Plan (OCO - One Cancels Other) ⭐ NEW
+                description: "🚨 CONDITIONAL EXECUTION: Creates a bracket trade plan (OCO - One Cancels Other) that WAITS for conditions before executing. Creates two separate trade plans (BUY and SELL) that monitor conditions independently. When one side executes, the other is automatically cancelled. Supports all condition types (order_block, choch, price_above/below, liquidity_sweep, etc.). Ideal for range breakouts, consolidation patterns, and news events where direction is uncertain. ⚠️ ONLY use this when user explicitly says 'wait for', 'auto-execute when', 'create bracket plan', 'monitor for breakout', or 'bracket trade plan'. DO NOT use this when user says 'place', 'execute', 'enter', 'buy now', 'scalp', or '!force:scalp' - those mean IMMEDIATE execution (use moneybot.executeBracketTrade instead)."
+                value:
+                  tool: "moneybot.create_bracket_trade_plan"
+                  arguments:
+                    symbol: "BTCUSDc"
+                    buy_entry: 92000.0
+                    buy_sl: 91000.0
+                    buy_tp: 93000.0
+                    sell_entry: 90000.0
+                    sell_sl: 91000.0
+                    sell_tp: 89000.0
+                    volume: 0.01
+                    conditions:
+                      order_block: true
+                      order_block_type: "auto"
+                    expires_hours: 24
+                    notes: "Bracket trade for range breakout with order block validation"
+              executeBracketTrade:
+                summary: Execute Bracket Trade (IMMEDIATE - OCO - Both Directions)
+                description: "⚠️ IMMEDIATE EXECUTION: Place BUY and SELL pending orders simultaneously. When one fills, the other is automatically cancelled. Use for range breakouts, consolidation patterns, and news events. ⚠️ This executes IMMEDIATELY - use moneybot.create_bracket_trade_plan if you want to wait for conditions first."
+                value:
+                  tool: "moneybot.executeBracketTrade"
+                  arguments:
+                    symbol: "BTCUSD"
+                    buy_entry: 114200.0
+                    buy_sl: 113200.0
+                    buy_tp: 116800.0
+                    sell_entry: 111900.0
+                    sell_sl: 112900.0
+                    sell_tp: 109200.0
+                    reasoning: "Bracket trade plan: BUY STOP 114200/SL 113200/TP 116800 and SELL STOP 111900/SL 112900/TP 109200 for breakout from range"
+              cancelAutoPlan:
+                summary: Cancel Auto Plan
+                value:
+                  tool: "moneybot.cancel_auto_plan"
+                  arguments:
+                    plan_id: "auto_plan_123456"
+              getAutoPlanStatus:
+                summary: Get Auto Plan Status
+                value:
+                  tool: "moneybot.get_auto_plan_status"
+                  arguments:
+                    plan_id: "auto_plan_123456"
+              getAutoSystemStatus:
+                summary: Get Auto System Status
+                value:
+                  tool: "moneybot.get_auto_system_status"
+                  arguments: {}
+              getDTMSStatus:
+                summary: Get DTMS System Status
+                value:
+                  tool: "moneybot.dtms_status"
+                  arguments: {}
+              getDTMSTradeInfo:
+                summary: Get DTMS Trade Information
+                value:
+                  tool: "moneybot.dtms_trade_info"
+                  arguments:
+                    ticket: 123456
+              getDTMSActionHistory:
+                summary: Get DTMS Action History
+                value:
+                  tool: "moneybot.dtms_action_history"
+                  arguments: {}
+      responses:
+        '200':
+          description: Command result from desktop agent
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PhoneControlResponse'
+        '401':
+          description: Unauthorized - Invalid bearer token
+        '408':
+          description: Timeout - Desktop agent did not respond
+        '503':
+          description: Desktop agent not connected
+
+  # CORE TRADING ENDPOINTS (8 operations)
+  /mt5/execute:
+    post:
+      operationId: executeTrade
+      summary: Execute trade directly in MT5
+      description: Execute a trade directly in MT5 (bypasses Telegram approval)
+      tags:
+        - Trading
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: false
+          schema:
+            type: string
+          description: "Provide a unique key to make this request idempotent for 10 minutes. Repeated requests with the same key return the first successful response."
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TradeSignal'
+      responses:
+        '200':
+          description: Trade executed successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExecutionResponse'
+        '401':
+          description: Unauthorized
+        '422':
+          description: Validation error
+
+  /mt5/modify_position:
+    post:
+      operationId: modifyPosition
+      summary: Modify existing position's stop loss and/or take profit
+      description: Modify an existing MT5 position's SL/TP. Use for adjusting stops on open trades (tighten, move to breakeven, lock profits). Do NOT use for new trades - use /mt5/execute instead.
+      tags:
+        - Trading
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - ticket
+              properties:
+                ticket:
+                  type: integer
+                  description: MT5 position ticket number (get from /api/v1/positions)
+                  example: 1174801164
+                symbol:
+                  type: string
+                  description: Symbol (optional, for validation)
+                  example: "BTCUSD"
+                stop_loss:
+                  type: number
+                  description: New stop loss level (optional)
+                  example: 123500.0
+                take_profit:
+                  type: number
+                  description: New take profit level (optional)
+                  example: 124500.0
+      responses:
+        '200':
+          description: Position modified successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: "Position modified successfully"
+                  ticket:
+                    type: integer
+                    example: 1174801164
+                  new_sl:
+                    type: number
+                    example: 123500.0
+                  new_tp:
+                    type: number
+                    example: 124500.0
+        '400':
+          description: Bad request or MT5 error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Position not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /mt5/enable_intelligent_exits:
+    post:
+      operationId: enableIntelligentExits
+      summary: Enable Advanced-enhanced intelligent exit management for a position
+      description: |
+        Advanced exits AUTO-ENABLE! Manual override only. Advanced feature system adapts triggers 20-80% (std 30/60) via 7 factors: RMAG, trend quality, momentum, liquidity, volatility, MTF, VWAP. Tightens for risk, widens for quality. Hybrid ATR+VIX + trailing. Works any trade size!
+      tags:
+        - Trading
+      parameters:
+        - name: ticket
+          in: query
+          required: true
+          schema:
+            type: integer
+          description: MT5 position ticket number
+          example: 120828675
+        - name: symbol
+          in: query
+          required: true
+          schema:
+            type: string
+          description: Trading symbol
+          example: "XAUUSD"
+        - name: entry_price
+          in: query
+          required: true
+          schema:
+            type: number
+          description: Entry price of the position
+          example: 3950.0
+        - name: direction
+          in: query
+          required: true
+          schema:
+            type: string
+            enum: ["buy", "sell"]
+          description: Trade direction
+          example: "buy"
+        - name: initial_sl
+          in: query
+          required: true
+          schema:
+            type: number
+          description: Initial stop loss level
+          example: 3944.0
+        - name: initial_tp
+          in: query
+          required: true
+          schema:
+            type: number
+          description: Initial take profit level
+          example: 3965.0
+        - name: breakeven_profit_pct
+          in: query
+          required: false
+          schema:
+            type: number
+            default: 30.0
+          description: Percentage of potential profit to trigger breakeven (30% = 0.3R, works for any trade size)
+          example: 30.0
+        - name: partial_profit_pct
+          in: query
+          required: false
+          schema:
+            type: number
+            default: 60.0
+          description: Percentage of potential profit to trigger partial close (60% = 0.6R, auto-skipped if volume < 0.02)
+          example: 60.0
+        - name: partial_close_pct
+          in: query
+          required: false
+          schema:
+            type: number
+            default: 50.0
+          description: Percentage to close at partial level
+          example: 50.0
+        - name: vix_threshold
+          in: query
+          required: false
+          schema:
+            type: number
+            default: 18.0
+          description: VIX level to trigger SL widening
+          example: 18.0
+        - name: vix_multiplier
+          in: query
+          required: false
+          schema:
+            type: number
+            default: 1.5
+          description: SL distance multiplier when VIX spikes (legacy, use hybrid instead)
+          example: 1.5
+        - name: use_hybrid_stops
+          in: query
+          required: false
+          schema:
+            type: boolean
+            default: true
+          description: Use Hybrid ATR+VIX stop adjustment (recommended). Combines symbol ATR with VIX for intelligent stop widening
+          example: true
+        - name: trailing_enabled
+          in: query
+          required: false
+          schema:
+            type: boolean
+            default: true
+          description: Enable continuous ATR trailing stops after breakeven (runs every 30 sec, follows price movement)
+          example: true
+      responses:
+        '200':
+          description: Intelligent exits enabled successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok:
+                    type: boolean
+                  message:
+                    type: string
+                  ticket:
+                    type: integer
+                  symbol:
+                    type: string
+                  rules:
+                    type: object
+                    properties:
+                      breakeven_profit:
+                        type: string
+                      partial_profit_level:
+                        type: string
+                      partial_close_pct:
+                        type: string
+                      vix_threshold:
+                        type: number
+                      vix_multiplier:
+                        type: number
+        '400':
+          description: Invalid parameters
+        '500':
+          description: Server error
+
+  /mt5/disable_intelligent_exits/{ticket}:
+    delete:
+      operationId: disableIntelligentExits
+      summary: Disable intelligent exit management for a position
+      description: Remove automated exit management rules for a specific position ticket
+      tags:
+        - Trading
+      parameters:
+        - name: ticket
+          in: path
+          required: true
+          schema:
+            type: integer
+          description: MT5 position ticket number
+          example: 120828675
+      responses:
+        '200':
+          description: Intelligent exits disabled successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok:
+                    type: boolean
+                  message:
+                    type: string
+        '404':
+          description: No exit rule found for this ticket
+        '500':
+          description: Server error
+
+  /mt5/intelligent_exits/status:
+    get:
+      operationId: getIntelligentExitsStatus
+      summary: Get status of all Advanced-enhanced intelligent exit rules
+      description: Returns all active Advanced-enhanced intelligent exit management rules with their status (breakeven triggered, partial triggered, Advanced-adjusted trigger levels, Advanced factors applied, reasoning)
+      tags:
+        - Trading
+      responses:
+        '200':
+          description: Status retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok:
+                    type: boolean
+                  count:
+                    type: integer
+                  rules:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        ticket:
+                          type: integer
+                        symbol:
+                          type: string
+                        direction:
+                          type: string
+                        entry_price:
+                          type: number
+                        breakeven_triggered:
+                          type: boolean
+                        partial_triggered:
+                          type: boolean
+                        vix_adjustment_active:
+                          type: boolean
+                        breakeven_pct:
+                          type: number
+                          description: Advanced-adjusted breakeven trigger percentage (20-30%)
+                        partial_pct:
+                          type: number
+                          description: Advanced-adjusted partial profit trigger percentage (40-80%)
+                        partial_close_pct:
+                          type: number
+                          description: Percentage of position to close at partial trigger (typically 50%)
+                        actions_taken:
+                          type: array
+                          items:
+                            type: object
+                        created_at:
+                          type: string
+                        last_check:
+                          type: string
+        '500':
+          description: Server error
+
+  /mt5/intelligent_exits/history/{ticket}:
+    get:
+      operationId: getIntelligentExitsHistory
+      summary: Get historical intelligent exit actions for a position
+      description: Get all logged actions (breakeven, partial profits, trailing stops, etc.) for a specific position ticket from the database
+      tags:
+        - Trading
+      parameters:
+        - name: ticket
+          in: path
+          required: true
+          schema:
+            type: integer
+          description: MT5 position ticket number
+      responses:
+        '200':
+          description: History retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok:
+                    type: boolean
+                  ticket:
+                    type: integer
+                  count:
+                    type: integer
+                  actions:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                        timestamp:
+                          type: integer
+                        action_type:
+                          type: string
+                        old_sl:
+                          type: number
+                        new_sl:
+                          type: number
+                        volume_closed:
+                          type: number
+                        profit_realized:
+                          type: number
+                        profit_pct:
+                          type: number
+                        r_achieved:
+                          type: number
+                        atr_value:
+                          type: number
+                        vix_value:
+                          type: number
+                        success:
+                          type: integer
+        '500':
+          description: Server error
+
+  /mt5/intelligent_exits/recent:
+    get:
+      operationId: getRecentIntelligentExits
+      summary: Get recent intelligent exit actions
+      description: Get all intelligent exit actions within a time window, optionally filtered by action type or symbol
+      tags:
+        - Trading
+      parameters:
+        - name: hours
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 24
+          description: Hours to look back
+        - name: action_type
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [breakeven, partial_profit, trailing_stop, hybrid_adjustment, rule_added, rule_removed]
+          description: Filter by specific action type
+        - name: symbol
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Filter by symbol
+      responses:
+        '200':
+          description: Recent actions retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok:
+                    type: boolean
+                  hours:
+                    type: integer
+                  action_type:
+                    type: string
+                  symbol:
+                    type: string
+                  count:
+                    type: integer
+                  actions:
+                    type: array
+                    items:
+                      type: object
+        '500':
+          description: Server error
+
+  /mt5/intelligent_exits/statistics:
+    get:
+      operationId: getIntelligentExitsStatistics
+      summary: Get intelligent exit performance statistics
+      description: Get comprehensive statistics on intelligent exit actions including win rate, average R achieved, total profit from partials, success rate, etc.
+      tags:
+        - Trading
+      parameters:
+        - name: symbol
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Filter by symbol (optional)
+        - name: days
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 30
+          description: Number of days to analyze
+      responses:
+        '200':
+          description: Statistics retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok:
+                    type: boolean
+                  period_days:
+                    type: integer
+                  symbol:
+                    type: string
+                  total_actions:
+                    type: integer
+                  action_counts:
+                    type: object
+                    description: Count of each action type
+                  breakeven:
+                    type: object
+                    properties:
+                      count:
+                        type: integer
+                      avg_r_achieved:
+                        type: number
+                  partial_profits:
+                    type: object
+                    properties:
+                      count:
+                        type: integer
+                      avg_profit_pct:
+                        type: number
+                      total_profit_realized:
+                        type: number
+                  trailing_stops:
+                    type: object
+                    properties:
+                      count:
+                        type: integer
+                      total_adjustments:
+                        type: integer
+                      avg_adjustment:
+                        type: number
+                  success_rate:
+                    type: number
+                    description: Percentage of successful actions
+        '500':
+          description: Server error
+
+  /mt5/execute_bracket:
+    post:
+      operationId: executeBracketTrade
+      summary: Execute OCO bracket trade
+      description: Execute a bracket trade (two pending orders at range edges) with automatic OCO cancellation. When one order fills, the other is automatically cancelled within 3 seconds.
+      tags:
+        - Trading
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: false
+          schema:
+            type: string
+          description: "Provide a unique key to make this request idempotent for 10 minutes. Repeated requests with the same key return the first successful response."
+        - name: symbol
+          in: query
+          required: true
+          schema:
+            type: string
+          example: "XAUUSD"
+        - name: buy_entry
+          in: query
+          required: true
+          schema:
+            type: number
+          description: Entry price for BUY order
+        - name: buy_sl
+          in: query
+          required: true
+          schema:
+            type: number
+          description: Stop loss for BUY order
+        - name: buy_tp
+          in: query
+          required: true
+          schema:
+            type: number
+          description: Take profit for BUY order
+        - name: sell_entry
+          in: query
+          required: true
+          schema:
+            type: number
+          description: Entry price for SELL order
+        - name: sell_sl
+          in: query
+          required: true
+          schema:
+            type: number
+          description: Stop loss for SELL order
+        - name: sell_tp
+          in: query
+          required: true
+          schema:
+            type: number
+          description: Take profit for SELL order
+        - name: reasoning
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Reasoning for the bracket trade
+      responses:
+        '200':
+          description: Bracket trade executed successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BracketTradeResponse'
+        '400':
+          description: Invalid parameters or order failed
+
+  /api/v1/orders:
+    get:
+      operationId: getPendingOrders
+      summary: Get all pending orders
+      description: Retrieve all pending orders (buy_limit, sell_limit, buy_stop, sell_stop) with their ticket numbers, entry prices, SL, and TP. Use this to analyze and re-evaluate existing pending orders.
+      tags:
+        - Trading
+      responses:
+        '200':
+          description: List of pending orders
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  orders:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        ticket:
+                          type: integer
+                          description: Order ticket number
+                          example: 117491393
+                        symbol:
+                          type: string
+                          description: Trading symbol
+                          example: "nzdjpyc"
+                        type:
+                          type: string
+                          description: Order type
+                          enum: ["buy_limit", "sell_limit", "buy_stop", "sell_stop"]
+                          example: "sell_stop"
+                        volume:
+                          type: number
+                          description: Order volume in lots
+                          example: 0.01
+                        price_open:
+                          type: number
+                          description: Entry price
+                          example: 87.300
+                        sl:
+                          type: number
+                          description: Stop loss price
+                          example: 87.500
+                        tp:
+                          type: number
+                          description: Take profit price
+                          example: 87.000
+                        price_current:
+                          type: number
+                          description: Current market price
+                          example: 87.381
+                        comment:
+                          type: string
+                          description: Order comment
+                          example: ""
+                        time_setup:
+                          type: integer
+                          description: Order creation timestamp
+                          example: 1728201586
+                        time_expiration:
+                          type: integer
+                          description: Order expiration timestamp (0 if GTC)
+                          example: 0
+                  count:
+                    type: integer
+                    description: Total number of pending orders
+                    example: 4
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /mt5/modify_order:
+    post:
+      operationId: modifyPendingOrder
+      summary: Modify existing pending order's entry price, SL, and/or TP
+      description: Modify an existing pending order's entry price, stop loss, and/or take profit. Use when user says 'adjust my pending order', 'update my limit order', 're-analyze my orders', 'move my entry'. First call /api/v1/orders to see all orders, then modify as needed.
+      tags:
+        - Trading
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - ticket
+              properties:
+                ticket:
+                  type: integer
+                  description: MT5 order ticket number (get from /api/v1/orders)
+                  example: 117491393
+                price:
+                  type: number
+                  description: New entry price level (optional)
+                  example: 87.250
+                stop_loss:
+                  type: number
+                  description: New stop loss level (optional)
+                  example: 87.450
+                take_profit:
+                  type: number
+                  description: New take profit level (optional)
+                  example: 87.000
+      responses:
+        '200':
+          description: Pending order modified successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: "Pending order modified successfully"
+                  ticket:
+                    type: integer
+                    example: 117491393
+                  new_price:
+                    type: number
+                    example: 87.250
+                  new_sl:
+                    type: number
+                    example: 87.450
+                  new_tp:
+                    type: number
+                    example: 87.000
+        '400':
+          description: Bad request or MT5 error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Pending order not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/positions:
+    get:
+      operationId: getPositions
+      summary: Get all open positions
+      description: Retrieve all open MT5 positions with their details
+      tags:
+        - Trading
+      responses:
+        '200':
+          description: List of open positions
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  positions:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        ticket:
+                          type: integer
+                          description: Position ticket number
+                        symbol:
+                          type: string
+                          description: Trading symbol
+                        type:
+                          type: string
+                          description: Position type (BUY/SELL)
+                        volume:
+                          type: number
+                          description: Position volume
+                        price_open:
+                          type: number
+                          description: Entry price
+                        price_current:
+                          type: number
+                          description: Current price
+                        profit:
+                          type: number
+                          description: Current profit/loss
+                        sl:
+                          type: number
+                          description: Stop loss
+                        tp:
+                          type: number
+                          description: Take profit
+                  count:
+                    type: integer
+                    description: Total number of positions
+        '500':
+          description: Server error
+
+  /api/v1/positions/history:
+    get:
+      operationId: getPositionsHistory
+      summary: Get trade history from journal
+      description: Retrieve closed trade history from the journal database with profit/loss details
+      tags:
+        - Trading
+      parameters:
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 20
+            minimum: 1
+            maximum: 100
+          description: Maximum number of trades to return (default 20)
+      responses:
+        '200':
+          description: Trade history
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  trades:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        ticket:
+                          type: integer
+                          description: Trade ticket number
+                        symbol:
+                          type: string
+                          description: Trading symbol
+                        profit:
+                          type: number
+                          description: Current profit/loss (0 for open trades)
+                        side:
+                          type: string
+                          description: Trade direction (BUY/SELL)
+                        entry_price:
+                          type: number
+                          description: Entry price
+                        exit_price:
+                          type: number
+                          description: Exit price (null for open trades)
+                          nullable: true
+                        r_multiple:
+                          type: number
+                          description: Risk-reward multiple (null for open trades)
+                          nullable: true
+                        duration_sec:
+                          type: integer
+                          description: Trade duration in seconds (null for open trades)
+                          nullable: true
+                        timestamp:
+                          type: string
+                          description: Trade timestamp
+                        sl:
+                          type: number
+                          description: Stop loss level
+                        tp:
+                          type: number
+                          description: Take profit level
+                        lot:
+                          type: number
+                          description: Position size
+        '500':
+          description: Server error
+
+  /api/v1/account:
+    get:
+      operationId: getAccountInfo
+      summary: Get MT5 account information
+      description: Get current account balance, equity, margin, and login info
+      tags:
+        - Account
+      responses:
+        '200':
+          description: Account information
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccountInfo'
+        '500':
+          description: MT5 service error
+
+  /api/v1/price/{symbol}:
+    get:
+      operationId: getCurrentPrice
+      summary: Get price (MT5 or Yahoo Finance for DXY/VIX/US10Y)
+      description: "Get price for symbol. MT5: XAUUSD, BTCUSD. Yahoo: DXY, VIX, US10Y. For Gold: Check DXY + US10Y. Rising DXY + Rising US10Y = Bearish Gold. Falling DXY + Falling US10Y = Bullish Gold. Always fetch all 3 indices for Gold analysis."
+      tags:
+        - Market Data
+      parameters:
+        - name: symbol
+          in: path
+          required: true
+          schema:
+            type: string
+          example: "XAUUSD"
+          description: |
+            Symbol name:
+            - Broker symbols: XAUUSD, BTCUSD, EURUSD (auto-adds 'c' suffix)
+            - Market indices: DXY, VIX (fetched from Yahoo Finance)
+      responses:
+        '200':
+          description: Current price (from broker or Yahoo Finance)
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  symbol:
+                    type: string
+                    example: "XAUUSDc"
+                    description: Symbol name
+                  bid:
+                    type: number
+                    example: 3851.5
+                    description: Bid price
+                  ask:
+                    type: number
+                    example: 3852.0
+                    description: Ask price
+                  mid:
+                    type: number
+                    example: 3851.75
+                    description: Mid price (average of bid/ask)
+                  spread:
+                    type: number
+                    example: 0.5
+                    description: Spread (ask - bid), 0 for indices
+                  timestamp:
+                    type: string
+                    format: date-time
+                    description: Price timestamp
+                  digits:
+                    type: integer
+                    example: 2
+                    description: Decimal precision
+                  source:
+                    type: string
+                    example: "Yahoo Finance (DX-Y.NYB)"
+                    description: Data source (only present for indices)
+                  note:
+                    type: string
+                    example: "Real DXY from Yahoo Finance - broker doesn't provide DXY"
+                    description: Additional context (only present for indices)
+              examples:
+                brokerSymbol:
+                  summary: Broker Symbol (Gold)
+                  value:
+                    symbol: "XAUUSDc"
+                    bid: 3851.5
+                    ask: 3852.0
+                    mid: 3851.75
+                    spread: 0.5
+                    timestamp: "2025-10-09T20:40:00Z"
+                    digits: 2
+                dxyIndex:
+                  summary: DXY Index (Yahoo Finance)
+                  value:
+                    symbol: "DXY"
+                    bid: 99.428
+                    ask: 99.428
+                    mid: 99.428
+                    spread: 0.0
+                    timestamp: "2025-10-09T20:40:00Z"
+                    digits: 3
+                    source: "Yahoo Finance (DX-Y.NYB)"
+                    note: "Real DXY from Yahoo Finance - broker doesn't provide DXY"
+                vixIndex:
+                  summary: VIX Index (Yahoo Finance)
+                  value:
+                    symbol: "VIX"
+                    bid: 18.45
+                    ask: 18.45
+                    mid: 18.45
+                    spread: 0.0
+                    timestamp: "2025-10-09T20:40:00Z"
+                    digits: 2
+                    source: "Yahoo Finance (^VIX)"
+                    note: "Real VIX from Yahoo Finance - broker doesn't provide VIX"
+        '503':
+          description: Service temporarily unavailable (indices only)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  # ENHANCED ANALYSIS ENDPOINTS (8 operations)
+  /api/v1/multi_timeframe/{symbol}:
+    get:
+      operationId: getMultiTimeframeAnalysis
+      summary: Get Advanced-enhanced multi-timeframe analysis (H4→H1→M30→M15→M5)
+      description: MTF analysis with Advanced institutional indicators. Returns H4→H1→M30→M15→M5 + Advanced confidence adjustments (±20pts), RMAG stretch, EMA slope, momentum quality, MTF alignment, market structure. Score auto-adjusted by Advanced features.
+      tags:
+        - Market Analysis
+      parameters:
+        - name: symbol
+          in: path
+          required: true
+          schema:
+            type: string
+          example: "XAUUSD"
+          description: Trading symbol (will auto-add 'c' suffix for broker)
+      responses:
+        '200':
+          description: Multi-timeframe analysis with alignment score
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MultiTimeframeAnalysis'
+              examples:
+                strongBuySetup:
+                  summary: Strong Buy Setup (Alignment 85%)
+                  value:
+                    symbol: "XAUUSDc"
+                    timeframes:
+                      H4:
+                        bias: "BULLISH"
+                        confidence: 85
+                        reason: "Strong uptrend, price above all EMAs, ADX 35"
+                      H1:
+                        status: "CONTINUATION"
+                        confidence: 80
+                        reason: "Momentum intact, no divergence"
+                      M30:
+                        setup: "BUY_SETUP"
+                        confidence: 75
+                        reason: "Higher low confirmed, bullish structure"
+                      M15:
+                        trigger: "BUY_TRIGGER"
+                        confidence: 85
+                        reason: "Bullish engulfing at support, RSI bounce from 35"
+                      M5:
+                        execution: "BUY_NOW"
+                        confidence: 90
+                        reason: "Price bouncing off EMA20, momentum building"
+                        entry_price: 3940.800
+                        stop_loss: 3938.500
+                    alignment_score: 85
+                    recommendation:
+                      action: "BUY"
+                      confidence: 85
+                      reason: "All timeframes aligned bullish. H4 trend + M15 trigger + M5 execution. | Advanced Analysis: ✅ Quality Uptrend | ✅ MTF Aligned (2/3)"
+                      summary: "STRONG BUY - Execute immediately at 3940.800, SL 3938.500"
+                    advanced_insights:
+                      rmag_analysis:
+                        status: "NORMAL"
+                        ema200_stretch: 1.2
+                        confidence_adjustment: 0
+                      ema_slope_quality:
+                        quality: "QUALITY_UPTREND"
+                        ema50_slope: 0.18
+                        confidence_adjustment: 10
+                      mtf_alignment:
+                        status: "STRONG_ALIGNMENT"
+                        total: 2
+                        confidence_adjustment: 10
+                    advanced_summary: "Advanced Analysis: ✅ Quality Uptrend | ✅ MTF Aligned (2/3)"
+                    timestamp: "2025-10-07T12:00:00Z"
+
+  /api/v1/confluence/{symbol}:
+    get:
+      operationId: getConfluenceScore
+      summary: Get multi-timeframe confluence score
+      description: Calculate confluence score (0-100) analyzing 5 factors across all timeframes (trend alignment, momentum, structure, volatility, volume). Returns grade A-F and detailed factor breakdown.
+      tags:
+        - Market Analysis
+      parameters:
+        - name: symbol
+          in: path
+          required: true
+          schema:
+            type: string
+          example: "XAUUSD"
+          description: Trading symbol (will auto-add 'c' suffix for broker)
+      responses:
+        '200':
+          description: Confluence analysis with score and grade
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConfluenceAnalysis'
+              examples:
+                excellentSetup:
+                  summary: Excellent Setup (Grade A)
+                  value:
+                    symbol: "XAUUSDc"
+                    confluence_score: 88
+                    grade: "A"
+                    recommendation: "EXCELLENT - Strong confluence across all timeframes. High-probability setup."
+                    factors:
+                      trend_alignment:
+                        score: 95
+                        description: "All timeframes aligned bullish"
+                      momentum_alignment:
+                        score: 85
+                        description: "Strong momentum on M15, M30, H1"
+                    timestamp: "2025-10-07T12:00:00Z"
+
+  /api/v1/features/advanced/{symbol}:
+    get:
+      operationId: getAdvancedFeatures
+      summary: Get Advanced Technical Features
+      description: "Returns 11 institutional indicators + candlestick patterns with pattern strength & wick metrics. Patterns are tracked (CONFIRMED/INVALIDATED) and strength contributes 5% to bias confidence. Use for confidence adjustments and pattern-based scalping strategies."
+      tags:
+        - Market Analysis
+      parameters:
+        - name: symbol
+          in: path
+          required: true
+          schema:
+            type: string
+          example: "XAUUSD"
+          description: Trading symbol (will auto-add 'c' suffix for broker)
+      responses:
+        '200':
+          description: Advanced technical features
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  symbol:
+                    type: string
+                    example: "XAUUSD"
+                  timestamp:
+                    type: string
+                    format: date-time
+                  features:
+                    type: object
+                    properties:
+                      M5:
+                        $ref: '#/components/schemas/AdvancedTimeframeFeatures'
+                      M15:
+                        $ref: '#/components/schemas/AdvancedTimeframeFeatures'
+                      H1:
+                        $ref: '#/components/schemas/AdvancedTimeframeFeatures'
+                      mtf_score:
+                        type: object
+                        properties:
+                          m5:
+                            type: integer
+                            description: "M5 alignment (0 or 1)"
+                          m15:
+                            type: integer
+                            description: "M15 alignment (0 or 1)"
+                          h1:
+                            type: integer
+                            description: "H1 alignment (0 or 1)"
+                          total:
+                            type: integer
+                            description: "Total aligned timeframes (0-3)"
+                          max:
+                            type: integer
+                            example: 3
+                      vp:
+                        type: object
+                        description: "Volume Profile HVN/LVN"
+                        properties:
+                          hvn_dist_atr:
+                            type: number
+                            description: "Distance to nearest HVN in ATR"
+                          lvn_dist_atr:
+                            type: number
+                            description: "Distance to nearest LVN in ATR"
+              examples:
+                strongSetup:
+                  summary: Strong Setup with Advanced Confluence
+                  value:
+                    symbol: "XAUUSD"
+                    timestamp: "2025-10-11T12:00:00Z"
+                    features:
+                      M5:
+                        rmag:
+                          ema200_atr: 1.2
+                          vwap_atr: 0.8
+                        ema_slope:
+                          ema50: 0.18
+                          ema200: 0.07
+                        vol_trend:
+                          bb_width: 1.5
+                          adx: 32
+                          state: "expansion_strong_trend"
+                        pressure:
+                          ratio: 2.1
+                          rsi: 62
+                          adx: 32
+                        candle_profile:
+                          - idx: -1
+                            body_atr: 0.85
+                            w2b: 0.8
+                            type: "conviction"
+                        liquidity:
+                          pdl_dist_atr: 1.5
+                          pdh_dist_atr: 0.8
+                          equal_highs: false
+                          equal_lows: false
+                          pdh: 4018.50
+                          pdl: 3985.20
+                        fvg:
+                          type: "bull"
+                          dist_to_fill_atr: 0.5
+                        vwap:
+                          dev_atr: 0.6
+                          zone: "mid"
+                        accel:
+                          macd_slope: 0.05
+                          rsi_slope: 3.2
+                      mtf_score:
+                        m5: 1
+                        m15: 1
+                        h1: 1
+                        total: 3
+                        max: 3
+                      vp:
+                        hvn_dist_atr: 0.25
+                        lvn_dist_atr: 1.8
+                stretchedPrice:
+                  summary: Stretched Price (Mean Reversion Expected)
+                  value:
+                    symbol: "XAUUSD"
+                    timestamp: "2025-10-11T12:00:00Z"
+                    features:
+                      M5:
+                        rmag:
+                          ema200_atr: 2.8
+                          vwap_atr: 2.1
+                        ema_slope:
+                          ema50: 0.12
+                          ema200: 0.04
+                        vol_trend:
+                          bb_width: 2.3
+                          adx: 18
+                          state: "expansion_weak_trend"
+                        pressure:
+                          ratio: 3.8
+                          rsi: 68
+                          adx: 18
+                        vwap:
+                          dev_atr: 2.2
+                          zone: "outer"
+                      mtf_score:
+                        m5: 0
+                        m15: 1
+                        h1: 0
+                        total: 1
+                        max: 3
+
+  /api/v1/session/current:
+    get:
+      operationId: getCurrentSession
+      summary: Get current trading session with recommendations
+      description: Detect current trading session (Asian/London/NY/Overlap) and provide session-specific guidance including volatility expectations, best pairs, and risk adjustments.
+      tags:
+        - Market Analysis
+      responses:
+        '200':
+          description: Current session analysis with recommendations
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionAnalysis'
+              examples:
+                londonSession:
+                  summary: London Session
+                  value:
+                    name: "London"
+                    start_time: "08:00"
+                    end_time: "17:00"
+                    current_time: "10:30"
+                    volatility: "high"
+                    strategy: "trend_following"
+                    best_pairs: ["EURUSD", "GBPUSD", "EURGBP", "XAUUSD"]
+                    recommendations:
+                      - "High volatility - use wider stops (1.5x normal)"
+                      - "Strong trends - favor trend-following strategies"
+                      - "Best for EUR, GBP, and Gold pairs"
+                      - "Avoid ranging strategies"
+                    risk_adjustments:
+                      stop_loss_multiplier: 1.5
+                      position_size_multiplier: 0.8
+                      confidence_adjustment: 10
+                    is_good_time_to_trade: true
+                    optimal_symbols: ["EURUSDc", "GBPUSDc", "XAUUSDc"]
+                    timestamp: "2025-10-07T10:30:00Z"
+
+  /api/v1/recommendation_stats:
+    get:
+      operationId: getRecommendationStats
+      summary: Get historical recommendation performance statistics
+      description: Retrieve historical performance stats for ChatGPT recommendations including win rate, average R:R achieved, and best-performing setups. Use this to learn from past trades and adjust confidence levels.
+      tags:
+        - Performance
+      parameters:
+        - name: symbol
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Filter by symbol (e.g., XAUUSDc, BTCUSDc)
+          example: "XAUUSDc"
+        - name: trade_type
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: ["SCALP", "PENDING", "SWING"]
+          description: Filter by trade type
+        - name: timeframe
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: ["M5", "M15", "M30", "H1", "H4"]
+          description: Filter by timeframe
+        - name: session
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: ["Asian", "London", "NY", "London/NY Overlap"]
+          description: Filter by trading session
+        - name: days_back
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 30
+            minimum: 1
+            maximum: 365
+          description: Number of days to look back
+      responses:
+        '200':
+          description: Historical recommendation statistics
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RecommendationStats'
+              examples:
+                goldStats:
+                  summary: Gold Trading Stats
+                  value:
+                    stats:
+                      total_recommendations: 45
+                      executed_count: 32
+                      win_count: 21
+                      loss_count: 11
+                      win_rate: 65.6
+                      avg_rr_planned: 2.1
+                      avg_rr_achieved: 1.8
+                      total_profit: 1250.50
+                      total_loss: -680.25
+                      net_profit: 570.25
+                    best_setups:
+                      - setup_type: "SCALP - London - M5"
+                        win_rate: 75.0
+                        total_trades: 12
+                        avg_rr: 2.0
+                    recent_recommendations:
+                      - symbol: "XAUUSDc"
+                        direction: "BUY"
+                        entry_price: 3940.800
+                        outcome: "WIN"
+                        rr_achieved: 2.1
+                        timestamp: "2025-10-06T14:30:00Z"
+                    filters:
+                      symbol: "XAUUSDc"
+                      trade_type: null
+                      timeframe: null
+                      session: null
+                      days_back: 30
+                    timestamp: "2025-10-07T12:00:00Z"
+
+  /news/status:
+    get:
+      operationId: getNewsStatus
+      summary: Get news blackout status and upcoming events
+      description: Check if currently in news blackout window and get upcoming high-impact events. Blackouts indicate risky trading periods due to major economic releases (NFP, CPI, Fed decisions).
+      tags:
+        - News & Events
+      parameters:
+        - name: category
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: ["macro", "crypto", "both"]
+            default: "both"
+          description: Event category to check (macro for forex/commodities, crypto for cryptocurrencies)
+          example: "macro"
+        - name: hours_ahead
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 12
+            minimum: 1
+            maximum: 168
+          description: Hours ahead to check for upcoming events
+          example: 12
+      responses:
+        '200':
+          description: News status and upcoming events
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NewsStatus'
+              examples:
+                duringBlackout:
+                  summary: During NFP Blackout
+                  value:
+                    macro_blackout: true
+                    crypto_blackout: false
+                    upcoming_macro_events: "14:30 Non-Farm Payrolls (ultra) | 16:00 Fed Minutes (high)"
+                    upcoming_crypto_events: ""
+                    next_macro_event: "2025-10-06T14:30:00Z"
+                    next_crypto_event: null
+                    recommendation: "WAIT - Ultra-high impact event in 30 minutes. Avoid trading until 16:00 UTC."
+                    risk_level: "CRITICAL"
+                clearToTrade:
+                  summary: Clear to Trade
+                  value:
+                    macro_blackout: false
+                    crypto_blackout: false
+                    upcoming_macro_events: ""
+                    upcoming_crypto_events: ""
+                    next_macro_event: null
+                    next_crypto_event: null
+                    recommendation: "CLEAR - No major news events in next 12 hours."
+                    risk_level: "LOW"
+        '500':
+          description: Error loading news data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /strategy/recommendation:
+    get:
+      operationId: getStrategyRecommendation
+      summary: Get trading strategy recommendation based on market conditions
+      description: Analyze current market conditions and recommend appropriate trading strategy (London Breakout, News Trading, or general approach) with specific entry/exit criteria.
+      tags:
+        - News & Events
+      parameters:
+        - name: symbol
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: ["EURUSD", "GBPUSD", "USDJPY", "AUDUSD", "USDCAD", "NZDUSD", "EURGBP", "EURJPY", "GBPJPY", "XAUUSD", "BTCUSD"]
+          description: Trading symbol to analyze
+          example: "EURUSD"
+        - name: session
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: ["london", "new_york", "asian", "all"]
+          description: Trading session to analyze
+          example: "london"
+        - name: news_impact
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: ["low", "medium", "high", "ultra"]
+          description: Expected news impact level
+          example: "high"
+      responses:
+        '200':
+          description: Strategy recommendation with specific trading approach
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StrategyRecommendation'
+              examples:
+                londonBreakout:
+                  summary: London Breakout Strategy
+                  value:
+                    recommended_strategy: "London Breakout Strategy"
+                    strategy_document: "LONDON_BREAKOUT_STRATEGY.md"
+                    session: "london"
+                    current_time: "08:30 UTC"
+                    market_conditions:
+                      dxy_trend: "stable"
+                      smc_structure: "clear"
+                      volatility: "moderate"
+                    entry_criteria:
+                      - "Break above 1.0850 with volume confirmation"
+                      - "Wait for pullback to 1.0840-1.0845"
+                    risk_management:
+                      stop_loss: "Below recent low (1.0820)"
+                      take_profit: "Next liquidity pool (1.0880)"
+                      risk_reward: "1:2.5"
+                    confidence: 8
+                    next_analysis: "Monitor for 2 hours until 10:00 UTC"
+                newsTrading:
+                  summary: News Trading Strategy
+                  value:
+                    recommended_strategy: "News Trading Strategy"
+                    strategy_document: "NEWS_TRADING_STRATEGY.md"
+                    upcoming_event: "NFP in 2 hours"
+                    sentiment: "BULLISH"
+                    risk_level: "HIGH"
+                    entry_criteria:
+                      - "Wait for pullback after initial spike"
+                      - "Enter LONG on retest of 1.0830-1.0840"
+                    risk_management:
+                      stop_loss: "Below 1.0800"
+                      take_profit: "Target 1.0900+"
+                      risk_reward: "1:3"
+                    confidence: 7
+                    next_analysis: "Monitor news sentiment and market reaction"
+        '500':
+          description: Error generating strategy recommendation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /news/events:
+    get:
+      operationId: getNewsEvents
+      summary: Get list of upcoming news events
+      description: Get detailed list of upcoming economic events with impact levels and timing for trade planning.
+      tags:
+        - News & Events
+      parameters:
+        - name: category
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: ["macro", "crypto"]
+          description: Filter by event category
+        - name: impact
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: ["low", "medium", "high", "ultra", "crypto"]
+          description: Filter by minimum impact level
+        - name: hours_ahead
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 24
+            minimum: 1
+            maximum: 168
+          description: Hours ahead to retrieve events
+        - name: hours_behind
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 0
+            minimum: 0
+            maximum: 24
+          description: Hours behind to retrieve past events
+      responses:
+        '200':
+          description: List of news events
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NewsEventsList'
+              examples:
+                upcomingEvents:
+                  summary: Upcoming High-Impact Events
+                  value:
+                    events:
+                      - time: "2025-10-06T14:30:00Z"
+                        description: "Non-Farm Payrolls"
+                        impact: "ultra"
+                        category: "macro"
+                        symbols: ["USD"]
+                        time_until: "2 hours 15 minutes"
+                        in_blackout: true
+                      - time: "2025-10-06T16:00:00Z"
+                        description: "Fed Minutes"
+                        impact: "high"
+                        category: "macro"
+                        symbols: ["USD"]
+                        time_until: "3 hours 45 minutes"
+                        in_blackout: false
+                    total_events: 2
+                    high_impact_count: 2
+                    blackout_active: true
+
+  /ai/exits/{symbol}:
+    get:
+      operationId: getIntelligentExits
+      summary: Get intelligent exit strategy analysis
+      description: Get AI-powered exit strategy recommendations for a symbol
+      tags:
+        - AI Analysis
+      parameters:
+        - name: symbol
+          in: path
+          required: true
+          schema:
+            type: string
+          example: "BTCUSD"
+      responses:
+        '200':
+          description: Intelligent exit analysis
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IntelligentExitAnalysis'
+
+  /sentiment/market:
+    get:
+      operationId: getMarketSentiment
+      summary: Get market sentiment analysis
+      description: Get current market sentiment including Fear & Greed Index and trading implications
+      tags:
+        - Market Analysis
+      responses:
+        '200':
+          description: Market sentiment data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MarketSentiment'
+
+  # SYSTEM ENDPOINTS (3 operations)
+  /health:
+    get:
+      operationId: healthCheck
+      summary: System health check
+      description: Check overall system health including MT5, Telegram, and database connections
+      tags:
+        - System
+      responses:
+        '200':
+          description: System health status
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthStatus'
+        '500':
+          description: System error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /telegram/webhook:
+    post:
+      operationId: telegramWebhook
+      summary: Telegram webhook endpoint
+      description: Receives updates from Telegram bot including button clicks and commands
+      tags:
+        - Telegram
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TelegramUpdate'
+      responses:
+        '200':
+          description: Webhook processed successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok:
+                    type: boolean
+
+  /performance/report:
+    get:
+      operationId: getPerformanceReport
+      summary: Get trading performance report
+      description: Retrieve comprehensive trading performance statistics
+      tags:
+        - Performance
+      responses:
+        '200':
+          description: Performance report data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PerformanceReport'
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Bearer token for authentication (use phone token for /dispatch, API key as bearer for other endpoints)
+
+  schemas:
+    TradeSignal:
+      type: object
+      required:
+        - symbol
+        - timeframe
+        - direction
+        - entry_price
+        - stop_loss
+        - take_profit
+      properties:
+        symbol:
+          type: string
+          description: Trading symbol (e.g., BTCUSD, XAUUSD)
+          example: "XAUUSD"
+        timeframe:
+          type: string
+          enum: ["M1", "M5", "M15", "M30", "H1", "H4", "D1"]
+          description: Chart timeframe
+          example: "H4"
+        direction:
+          type: string
+          enum: ["buy", "sell"]
+          description: Trade direction
+        order_type:
+          type: string
+          enum: ["market", "buy_limit", "sell_limit", "buy_stop", "sell_stop"]
+          description: Order type for execution
+          example: "market"
+        entry_price:
+          type: number
+          description: Entry price level
+          example: 2421.5
+        stop_loss:
+          type: number
+          description: Stop loss price level
+          example: 2414.0
+        take_profit:
+          type: number
+          description: Take profit price level
+          example: 2436.0
+        confidence:
+          type: integer
+          minimum: 0
+          maximum: 100
+          description: Confidence level (0-100%)
+          example: 80
+        reasoning:
+          type: string
+          description: Trading rationale and analysis
+          example: "EMA20>EMA50, ADX rising, bullish rejection at key support"
+        screenshot_url:
+          type: string
+          format: uri
+          description: Optional URL of analyzed chart screenshot
+          nullable: true
+
+    ExecutionResponse:
+      type: object
+      properties:
+        ok:
+          type: boolean
+        order_id:
+          type: integer
+          description: MT5 order ID
+        deal_id:
+          type: integer
+          description: MT5 deal ID
+        retcode:
+          type: integer
+          description: MT5 return code
+        comment:
+          type: string
+          description: Execution comment
+
+    AccountInfo:
+      type: object
+      properties:
+        login:
+          type: integer
+          description: MT5 account login number
+        balance:
+          type: number
+          description: Account balance
+        equity:
+          type: number
+          description: Account equity (balance + floating P/L)
+        profit:
+          type: number
+          description: Current floating profit/loss
+        margin:
+          type: number
+          description: Used margin
+        free_margin:
+          type: number
+          description: Free margin available for trading
+        currency:
+          type: string
+          description: Account currency
+          example: "USD"
+
+    BracketTradeResponse:
+      type: object
+      properties:
+        ok:
+          type: boolean
+        oco_group_id:
+          type: string
+          description: Unique identifier for this OCO pair
+        buy_order:
+          type: object
+          properties:
+            ticket:
+              type: integer
+              description: MT5 ticket number for BUY order
+            entry:
+              type: number
+            sl:
+              type: number
+            tp:
+              type: number
+        sell_order:
+          type: object
+          properties:
+            ticket:
+              type: integer
+              description: MT5 ticket number for SELL order
+            entry:
+              type: number
+            sl:
+              type: number
+            tp:
+              type: number
+        message:
+          type: string
+          example: "Bracket trade created with OCO monitoring"
+
+    HealthStatus:
+      type: object
+      properties:
+        ok:
+          type: boolean
+        timestamp:
+          type: string
+          format: date-time
+        components:
+          type: object
+          properties:
+            mt5_connection:
+              type: string
+              enum: ["healthy", "warning", "critical"]
+            telegram_api:
+              type: string
+              enum: ["healthy", "warning", "critical"]
+            database:
+              type: string
+              enum: ["healthy", "warning", "critical"]
+            system_resources:
+              type: string
+              enum: ["healthy", "warning", "critical"]
+
+    TelegramUpdate:
+      type: object
+      description: Telegram webhook update object
+      properties:
+        update_id:
+          type: integer
+        message:
+          type: object
+          description: Incoming message
+        callback_query:
+          type: object
+          description: Callback query from inline keyboard
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+        detail:
+          type: string
+        timestamp:
+          type: string
+          format: date-time
+
+    MultiTimeframeAnalysis:
+      type: object
+      properties:
+        symbol:
+          type: string
+        timeframes:
+          type: object
+          properties:
+            H4:
+              type: object
+              properties:
+                bias:
+                  type: string
+                  enum: ["BULLISH", "BEARISH", "NEUTRAL"]
+                  description: Overall macro trend direction
+                confidence:
+                  type: integer
+                  minimum: 0
+                  maximum: 100
+                reason:
+                  type: string
+            H1:
+              type: object
+              properties:
+                status:
+                  type: string
+                  enum: ["CONTINUATION", "PULLBACK", "DIVERGENCE", "REVERSAL"]
+                  description: Swing context / momentum status
+                confidence:
+                  type: integer
+                  minimum: 0
+                  maximum: 100
+                reason:
+                  type: string
+            M30:
+              type: object
+              properties:
+                setup:
+                  type: string
+                  enum: ["BUY_SETUP", "SELL_SETUP", "WAIT"]
+                  description: Structure validation
+                confidence:
+                  type: integer
+                  minimum: 0
+                  maximum: 100
+                reason:
+                  type: string
+            M15:
+              type: object
+              properties:
+                trigger:
+                  type: string
+                  enum: ["BUY_TRIGGER", "SELL_TRIGGER", "WAIT"]
+                  description: Entry signal confirmation
+                confidence:
+                  type: integer
+                  minimum: 0
+                  maximum: 100
+                reason:
+                  type: string
+            M5:
+              type: object
+              properties:
+                execution:
+                  type: string
+                  enum: ["BUY_NOW", "SELL_NOW", "WAIT"]
+                  description: Precise execution timing
+                confidence:
+                  type: integer
+                  minimum: 0
+                  maximum: 100
+                reason:
+                  type: string
+                entry_price:
+                  type: number
+                  nullable: true
+                  description: Exact entry price (if execution signal present)
+                stop_loss:
+                  type: number
+                  nullable: true
+                  description: Exact stop loss (if execution signal present)
+        alignment_score:
+          type: integer
+          minimum: 0
+          maximum: 100
+          description: Overall timeframe alignment score (0-100)
+        recommendation:
+          type: object
+          properties:
+            action:
+              type: string
+              enum: ["BUY", "SELL", "WAIT"]
+              description: Recommended action
+            confidence:
+              type: integer
+              minimum: 0
+              maximum: 100
+              description: Confidence in recommendation
+            reason:
+              type: string
+              description: Reasoning for recommendation
+            summary:
+              type: string
+              description: One-line summary
+        timestamp:
+          type: string
+          format: date-time
+
+    ConfluenceAnalysis:
+      type: object
+      properties:
+        symbol:
+          type: string
+        confluence_score:
+          type: integer
+          minimum: 0
+          maximum: 100
+          description: Overall confluence score (0-100)
+        grade:
+          type: string
+          enum: ["A", "B", "C", "D", "F"]
+          description: Letter grade (A=85+, B=70-84, C=55-69, D=40-54, F=<40)
+        recommendation:
+          type: string
+          description: Trading recommendation based on confluence
+        factors:
+          type: object
+          properties:
+            trend_alignment:
+              type: object
+              properties:
+                score:
+                  type: integer
+                  minimum: 0
+                  maximum: 100
+                description:
+                  type: string
+            momentum_alignment:
+              type: object
+              properties:
+                score:
+                  type: integer
+                  minimum: 0
+                  maximum: 100
+                description:
+                  type: string
+            structure_quality:
+              type: object
+              properties:
+                score:
+                  type: integer
+                  minimum: 0
+                  maximum: 100
+                description:
+                  type: string
+            volatility_alignment:
+              type: object
+              properties:
+                score:
+                  type: integer
+                  minimum: 0
+                  maximum: 100
+                description:
+                  type: string
+            volume_confirmation:
+              type: object
+              properties:
+                score:
+                  type: integer
+                  minimum: 0
+                  maximum: 100
+                description:
+                  type: string
+        timestamp:
+          type: string
+          format: date-time
+
+    SessionAnalysis:
+      type: object
+      properties:
+        name:
+          type: string
+          enum: ["Asian", "London", "NY", "London/NY Overlap"]
+          description: Current trading session name
+        start_time:
+          type: string
+          description: Session start time (UTC)
+        end_time:
+          type: string
+          description: Session end time (UTC)
+        current_time:
+          type: string
+          description: Current time (UTC)
+        volatility:
+          type: string
+          enum: ["low", "medium", "high", "very_high"]
+          description: Expected volatility level for this session
+        strategy:
+          type: string
+          enum: ["range_trading", "trend_following", "breakout", "scalping"]
+          description: Recommended strategy for this session
+        best_pairs:
+          type: array
+          items:
+            type: string
+          description: Best currency pairs for this session
+        recommendations:
+          type: array
+          items:
+            type: string
+          description: Session-specific trading recommendations
+        risk_adjustments:
+          type: object
+          properties:
+            stop_loss_multiplier:
+              type: number
+              description: Multiplier for stop loss distances (e.g., 1.5 = 50% wider)
+            position_size_multiplier:
+              type: number
+              description: Multiplier for position sizing (e.g., 0.8 = 20% smaller)
+            confidence_adjustment:
+              type: integer
+              description: Adjustment to confidence scores (+/- percentage points)
+        is_good_time_to_trade:
+          type: boolean
+          description: Whether current session is good for trading
+        optimal_symbols:
+          type: array
+          items:
+            type: string
+          description: Optimal symbols to trade during this session
+        timestamp:
+          type: string
+          format: date-time
+
+    AdvancedTimeframeFeatures:
+      type: object
+      description: "Advanced Technical Features for a single timeframe"
+      properties:
+        rmag:
+          type: object
+          description: "Relative Moving Average Gap - Price stretch from EMAs/VWAP"
+          properties:
+            ema200_atr:
+              type: number
+              description: "Distance from EMA200 in ATR units (>2.0 = stretched)"
+            vwap_atr:
+              type: number
+              description: "Distance from VWAP in ATR units (>1.8 = stretched)"
+        ema_slope:
+          type: object
+          description: "EMA Slope Strength - Trend quality measurement"
+          properties:
+            ema50:
+              type: number
+              description: "EMA50 slope (>0.15 = strong up, <-0.15 = strong down)"
+            ema200:
+              type: number
+              description: "EMA200 slope (>0.05 = uptrend, <-0.05 = downtrend)"
+        vol_trend:
+          type: object
+          description: "Bollinger-ADX Fusion - Volatility state analysis"
+          properties:
+            bb_width:
+              type: number
+              description: "Bollinger Band width in ATR units"
+            adx:
+              type: number
+              description: "ADX value (>25 = trending, <20 = ranging)"
+            state:
+              type: string
+              enum: ["squeeze_no_trend", "squeeze_with_trend", "expansion_strong_trend", "expansion_weak_trend"]
+              description: "Volatility-trend regime"
+        pressure:
+          type: object
+          description: "RSI-ADX Pressure Ratio - Momentum quality detection"
+          properties:
+            ratio:
+              type: number
+              description: "RSI/ADX ratio (>3.0 with ADX<20 = fake momentum)"
+            rsi:
+              type: number
+              description: "Current RSI value"
+            adx:
+              type: number
+              description: "Current ADX value"
+        candle_profile:
+          type: array
+          description: "Candle Body-Wick Profile - Last 3 candles analysis"
+          items:
+            type: object
+            properties:
+              idx:
+                type: integer
+                description: "Candle index (-1 = last, -2 = second-to-last, etc.)"
+              body_atr:
+                type: number
+                description: "Candle body size in ATR units"
+              w2b:
+                type: number
+                description: "Wick-to-body ratio (>2.0 = rejection)"
+              type:
+                type: string
+                enum: ["conviction", "rejection_up", "rejection_down", "indecision"]
+                description: "Candle pattern type"
+        liquidity:
+          type: object
+          description: "Liquidity Targets - Key levels analysis"
+          properties:
+            pdl_dist_atr:
+              type: number
+              description: "Distance to Previous Day Low in ATR"
+            pdh_dist_atr:
+              type: number
+              description: "Distance to Previous Day High in ATR"
+            equal_highs:
+              type: boolean
+              description: "Equal highs detected (liquidity grab risk)"
+            equal_lows:
+              type: boolean
+              description: "Equal lows detected (liquidity grab risk)"
+            pdh:
+              type: number
+              description: "Previous Day High price"
+            pdl:
+              type: number
+              description: "Previous Day Low price"
+        fvg:
+          type: object
+          description: "Fair Value Gaps - Imbalance zones"
+          nullable: true
+          properties:
+            type:
+              type: string
+              enum: ["bull", "bear"]
+              description: "FVG type (bull = gap below, bear = gap above)"
+            dist_to_fill_atr:
+              type: number
+              description: "Distance to fill the gap in ATR (<1.0 = nearby)"
+        vwap:
+          type: object
+          description: "VWAP Deviation Zones - Mean reversion context"
+          properties:
+            dev_atr:
+              type: number
+              description: "VWAP deviation in ATR units"
+            zone:
+              type: string
+              enum: ["inside", "mid", "outer"]
+              description: "Deviation zone (outer = mean reversion likely)"
+        accel:
+          type: object
+          description: "Momentum Acceleration - MACD/RSI velocity"
+          properties:
+            macd_slope:
+              type: number
+              description: "MACD slope (>0.03 = accelerating up, <-0.02 = fading)"
+            rsi_slope:
+              type: number
+              description: "RSI slope (>2.0 = strengthening, <-2.0 = weakening)"
+        candlestick_flags:
+          type: object
+          description: "Single-bar candlestick pattern detection"
+          properties:
+            marubozu_bull:
+              type: boolean
+              description: "Bullish Marubozu - strong bullish candle with minimal wicks (momentum)"
+            marubozu_bear:
+              type: boolean
+              description: "Bearish Marubozu - strong bearish candle with minimal wicks (momentum)"
+            doji:
+              type: boolean
+              description: "Doji - small body, large wicks (indecision, potential reversal)"
+            hammer:
+              type: boolean
+              description: "Hammer - long lower wick, small body near high (bullish reversal)"
+            shooting_star:
+              type: boolean
+              description: "Shooting Star - long upper wick, small body near low (bearish reversal)"
+            pin_bar_bull:
+              type: boolean
+              description: "Bullish Pin Bar - long lower wick, rejection at support"
+            pin_bar_bear:
+              type: boolean
+              description: "Bearish Pin Bar - long upper wick, rejection at resistance"
+        pattern_flags:
+          type: object
+          description: "Multi-bar candlestick pattern detection"
+          properties:
+            bull_engulfing:
+              type: boolean
+              description: "Bullish Engulfing - current bullish candle fully engulfs previous bearish (strong reversal)"
+            bear_engulfing:
+              type: boolean
+              description: "Bearish Engulfing - current bearish candle fully engulfs previous bullish (strong reversal)"
+            inside_bar:
+              type: boolean
+              description: "Inside Bar - current candle inside previous range (consolidation, breakout pending)"
+            outside_bar:
+              type: boolean
+              description: "Outside Bar - current candle engulfs previous range (volatility expansion)"
+            breakout_bar:
+              type: boolean
+              description: "Breakout Bar - range expansion candle (1.5x recent range)"
+            morning_star:
+              type: boolean
+              description: "Morning Star - 3-bar bullish reversal pattern (bearish → small body → bullish)"
+            evening_star:
+              type: boolean
+              description: "Evening Star - 3-bar bearish reversal pattern (bullish → small body → bearish)"
+            three_white_soldiers:
+              type: boolean
+              description: "Three White Soldiers - 3 consecutive strong bullish candles (continuation)"
+            three_black_crows:
+              type: boolean
+              description: "Three Black Crows - 3 consecutive strong bearish candles (continuation)"
+        wick_metrics:
+          type: object
+          description: "Wick analysis metrics for pattern confirmation"
+          properties:
+            upper_wick_pct:
+              type: number
+              description: "Upper wick as percentage of total range (0-1)"
+            lower_wick_pct:
+              type: number
+              description: "Lower wick as percentage of total range (0-1)"
+            body_pct:
+              type: number
+              description: "Body as percentage of total range (0-1)"
+            wick_asymmetry:
+              type: number
+              description: "Wick asymmetry index (-1 to 1, negative = lower wick dominant, positive = upper wick dominant)"
+            upper_wick_atr:
+              type: number
+              description: "Upper wick size in ATR units"
+            lower_wick_atr:
+              type: number
+              description: "Lower wick size in ATR units"
+        pattern_strength:
+          type: number
+          description: "Overall pattern strength score (0.0-1.0, higher = stronger pattern)"
+          minimum: 0.0
+          maximum: 1.0
+
+    RecommendationStats:
+      type: object
+      properties:
+        stats:
+          type: object
+          properties:
+            total_recommendations:
+              type: integer
+              description: Total number of recommendations tracked
+            executed_count:
+              type: integer
+              description: Number of recommendations that were executed
+            win_count:
+              type: integer
+              description: Number of winning trades
+            loss_count:
+              type: integer
+              description: Number of losing trades
+            win_rate:
+              type: number
+              description: Win rate percentage
+            avg_rr_planned:
+              type: number
+              description: Average planned risk:reward ratio
+            avg_rr_achieved:
+              type: number
+              description: Average achieved risk:reward ratio
+            total_profit:
+              type: number
+              description: Total profit from winning trades
+            total_loss:
+              type: number
+              description: Total loss from losing trades
+            net_profit:
+              type: number
+              description: Net profit (total_profit + total_loss)
+        best_setups:
+          type: array
+          items:
+            type: object
+            properties:
+              setup_type:
+                type: string
+                description: Setup type (e.g., "SCALP - London - M5")
+              win_rate:
+                type: number
+                description: Win rate for this setup type
+              total_trades:
+                type: integer
+                description: Number of trades for this setup
+              avg_rr:
+                type: number
+                description: Average R:R for this setup
+        recent_recommendations:
+          type: array
+          items:
+            type: object
+            properties:
+              symbol:
+                type: string
+              direction:
+                type: string
+                enum: ["BUY", "SELL"]
+              entry_price:
+                type: number
+              outcome:
+                type: string
+                enum: ["WIN", "LOSS", "PENDING"]
+              rr_achieved:
+                type: number
+              timestamp:
+                type: string
+                format: date-time
+        filters:
+          type: object
+          description: Applied filters
+        timestamp:
+          type: string
+          format: date-time
+
+    NewsStatus:
+      type: object
+      properties:
+        macro_blackout:
+          type: boolean
+          description: Whether currently in macro news blackout window
+        crypto_blackout:
+          type: boolean
+          description: Whether currently in crypto news blackout window
+        upcoming_macro_events:
+          type: string
+          description: Summary of upcoming macro events (next N hours)
+          example: "14:30 Non-Farm Payrolls (ultra) | 16:00 Fed Minutes (high)"
+        upcoming_crypto_events:
+          type: string
+          description: Summary of upcoming crypto events (next N hours)
+          example: "10:30 Bitcoin ETF Decision (crypto)"
+        next_macro_event:
+          type: string
+          format: date-time
+          nullable: true
+          description: Timestamp of next macro event
+        next_crypto_event:
+          type: string
+          format: date-time
+          nullable: true
+          description: Timestamp of next crypto event
+        recommendation:
+          type: string
+          description: Trading recommendation based on news status
+          example: "WAIT - Ultra-high impact event in 30 minutes. Avoid trading until 16:00 UTC."
+        risk_level:
+          type: string
+          enum: ["LOW", "MEDIUM", "HIGH", "CRITICAL"]
+          description: Current risk level based on news events
+        timestamp:
+          type: string
+          format: date-time
+          description: Current server time
+
+    NewsEventsList:
+      type: object
+      properties:
+        events:
+          type: array
+          items:
+            $ref: '#/components/schemas/NewsEvent'
+        total_events:
+          type: integer
+          description: Total number of events returned
+        high_impact_count:
+          type: integer
+          description: Number of high/ultra/crypto impact events
+        blackout_active:
+          type: boolean
+          description: Whether any blackout is currently active
+        timestamp:
+          type: string
+          format: date-time
+
+    NewsEvent:
+      type: object
+      properties:
+        time:
+          type: string
+          format: date-time
+          description: Event time (UTC)
+        description:
+          type: string
+          description: Event description
+          example: "Non-Farm Payrolls"
+        impact:
+          type: string
+          enum: ["low", "medium", "high", "ultra", "crypto"]
+          description: Impact level
+        category:
+          type: string
+          enum: ["macro", "crypto"]
+          description: Event category
+        symbols:
+          type: array
+          items:
+            type: string
+          description: Affected currency codes or "ALL"
+          example: ["USD"]
+        time_until:
+          type: string
+          description: Human-readable time until event
+          example: "2 hours 15 minutes"
+        in_blackout:
+          type: boolean
+          description: Whether currently in blackout window for this event
+        sentiment:
+          type: string
+          enum: ["BULLISH", "BEARISH", "NEUTRAL"]
+          description: Market sentiment analysis for this event
+        trading_implication:
+          type: string
+          description: Trading implication and market impact
+        risk_level:
+          type: string
+          enum: ["LOW", "MEDIUM", "HIGH", "ULTRA_HIGH"]
+          description: Risk level for this event
+        enhanced_at:
+          type: string
+          format: date-time
+          description: When sentiment analysis was last updated
+
+    StrategyRecommendation:
+      type: object
+      properties:
+        recommended_strategy:
+          type: string
+          enum: ["London Breakout Strategy", "News Trading Strategy", "General Trading"]
+          description: Recommended trading strategy
+        strategy_document:
+          type: string
+          description: Reference to strategy knowledge document
+          example: "LONDON_BREAKOUT_STRATEGY.md"
+        session:
+          type: string
+          enum: ["london", "new_york", "asian", "all"]
+          description: Trading session
+        current_time:
+          type: string
+          format: date-time
+          description: Current time for context
+        market_conditions:
+          type: object
+          properties:
+            dxy_trend:
+              type: string
+              enum: ["bullish", "bearish", "stable"]
+              description: DXY trend analysis
+            smc_structure:
+              type: string
+              enum: ["clear", "mixed", "unclear"]
+              description: SMC structure clarity
+            volatility:
+              type: string
+              enum: ["low", "moderate", "high", "extreme"]
+              description: Current volatility level
+        upcoming_event:
+          type: string
+          description: Upcoming news event (if applicable)
+        sentiment:
+          type: string
+          enum: ["BULLISH", "BEARISH", "NEUTRAL"]
+          description: Market sentiment
+        risk_level:
+          type: string
+          enum: ["LOW", "MEDIUM", "HIGH", "ULTRA_HIGH"]
+          description: Risk level assessment
+        entry_criteria:
+          type: array
+          items:
+            type: string
+          description: Specific entry criteria
+        risk_management:
+          type: object
+          properties:
+            stop_loss:
+              type: string
+              description: Stop loss level
+            take_profit:
+              type: string
+              description: Take profit level
+            risk_reward:
+              type: string
+              description: Risk to reward ratio
+        confidence:
+          type: integer
+          minimum: 1
+          maximum: 10
+          description: Confidence level (1-10)
+        next_analysis:
+          type: string
+          description: When to perform next analysis
+
+    IntelligentExitAnalysis:
+      type: object
+      properties:
+        symbol:
+          type: string
+        timestamp:
+          type: string
+          format: date-time
+        exit_signals:
+          type: array
+          items:
+            type: object
+            properties:
+              strategy:
+                type: string
+                enum: ["TRAILING_STOP", "PARTIAL_PROFIT", "BREAKEVEN", "TIME_EXIT", "VOLATILITY_EXIT", "MOMENTUM_EXIT", "SUPPORT_RESISTANCE_EXIT", "DIVERGENCE_EXIT", "SESSION_EXIT", "RISK_REWARD_EXIT"]
+              action:
+                type: string
+                enum: ["HOLD", "PARTIAL_PROFIT", "BREAKEVEN", "EXIT", "TRAILING_STOP"]
+              confidence:
+                type: number
+                minimum: 0
+                maximum: 100
+              reason:
+                type: string
+        best_recommendation:
+          type: object
+          properties:
+            action:
+              type: string
+            confidence:
+              type: number
+              minimum: 0
+              maximum: 100
+            reason:
+              type: string
+            total_signals:
+              type: integer
+            all_signals:
+              type: array
+              items:
+                type: string
+
+    MarketSentiment:
+      type: object
+      properties:
+        timestamp:
+          type: string
+          format: date-time
+        fear_greed_index:
+          type: object
+          properties:
+            value:
+              type: integer
+              minimum: 0
+              maximum: 100
+            classification:
+              type: string
+              enum: ["Extreme Fear", "Fear", "Neutral", "Greed", "Extreme Greed"]
+        overall_sentiment:
+          type: object
+          properties:
+            sentiment:
+              type: string
+              enum: ["EXTREME_FEAR", "FEAR", "NEUTRAL", "GREED", "EXTREME_GREED"]
+            description:
+              type: string
+        trading_implications:
+          type: object
+          properties:
+            bias:
+              type: string
+              enum: ["BULLISH", "CAUTIOUS_BULLISH", "NEUTRAL", "CAUTIOUS_BEARISH", "BEARISH"]
+            strategy:
+              type: string
+            risk_level:
+              type: string
+            position_sizing:
+              type: string
+
+    PerformanceReport:
+      type: object
+      properties:
+        total_trades:
+          type: integer
+        winning_trades:
+          type: integer
+        losing_trades:
+          type: integer
+        win_rate:
+          type: number
+          description: Win rate percentage
+        profit_factor:
+          type: number
+        average_win:
+          type: number
+        average_loss:
+          type: number
+        max_drawdown:
+          type: number
+        sharpe_ratio:
+          type: number
+        calmar_ratio:
+          type: number
+        equity_curve:
+          type: array
+          items:
+            type: object
+            properties:
+              timestamp:
+                type: string
+                format: date-time
+              equity:
+                type: number
+
+    PhoneControlResponse:
+      type: object
+      description: Response from desktop agent after executing command
+      required:
+        - command_id
+        - status
+        - summary
+        - execution_time
+      properties:
+        command_id:
+          type: string
+          description: Unique command identifier
+          example: "58073c79-5c53-419c-b0a1-ce811fe8923f"
+        status:
+          type: string
+          description: Command status (success, error, timeout)
+          enum: [success, error, timeout]
+          example: "success"
+        summary:
+          type: string
+          description: Human-readable summary of result
+          example: "Command completed successfully"
+        data:
+          type: object
+          description: Tool-specific result data payload
+          additionalProperties: true
+        error:
+          type: string
+          description: Error message if status is error or timeout
+          nullable: true
+          example: null
+        execution_time:
+          type: number
+          description: Command execution time in seconds
+          example: 3.16
+
+tags:
+  - name: Phone Control
+    description: Remote control of desktop trading bot from phone
+  - name: System
+    description: System health and status endpoints
+  - name: Trading
+    description: Trade signal and execution endpoints
+  - name: Telegram
+    description: Telegram bot integration endpoints
+  - name: Market Analysis
+    description: Market analysis and condition endpoints
+  - name: Market Data
+    description: Real-time price and market data endpoints
+  - name: News & Events
+    description: Economic news calendar, blackout detection, event impact analysis, and strategy recommendations
+  - name: Performance
+    description: Trading performance and analytics endpoints
+  - name: AI Analysis
+    description: AI-powered analysis including ChatGPT insights and intelligent exit strategies
+  - name: Account
+    description: MT5 account information and balance endpoints

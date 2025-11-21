@@ -1,0 +1,1154 @@
+[
+  {
+    "time": "2025-11-16T21:30:00Z",
+    "description": "BusinessNZ Services Index",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "NZD"
+    ]
+  },
+  {
+    "time": "2025-11-16T21:45:00Z",
+    "description": "FPI m/m",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "NZD"
+    ]
+  },
+  {
+    "time": "2025-11-16T23:50:00Z",
+    "description": "Prelim GDP Price Index y/y",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "JPY"
+    ]
+  },
+  {
+    "time": "2025-11-16T23:50:00Z",
+    "description": "Prelim GDP q/q",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "JPY"
+    ]
+  },
+  {
+    "time": "2025-11-17T00:01:00Z",
+    "description": "Rightmove HPI m/m",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "GBP"
+    ]
+  },
+  {
+    "time": "2025-11-17T04:30:00Z",
+    "description": "Revised Industrial Production m/m",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "JPY"
+    ]
+  },
+  {
+    "time": "2025-11-17T10:00:00Z",
+    "description": "EU Economic Forecasts",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "EUR"
+    ]
+  },
+  {
+    "time": "2025-11-17T13:20:00Z",
+    "description": "MPC Member Mann Speaks",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "GBP"
+    ]
+  },
+  {
+    "time": "2025-11-17T13:30:00Z",
+    "description": "CPI m/m",
+    "impact": "ultra",
+    "category": "macro",
+    "symbols": [
+      "CAD"
+    ]
+  },
+  {
+    "time": "2025-11-17T13:30:00Z",
+    "description": "Median CPI y/y",
+    "impact": "ultra",
+    "category": "macro",
+    "symbols": [
+      "CAD"
+    ]
+  },
+  {
+    "time": "2025-11-17T13:30:00Z",
+    "description": "Trimmed CPI y/y",
+    "impact": "ultra",
+    "category": "macro",
+    "symbols": [
+      "CAD"
+    ]
+  },
+  {
+    "time": "2025-11-17T13:30:00Z",
+    "description": "Common CPI y/y",
+    "impact": "medium",
+    "category": "macro",
+    "symbols": [
+      "CAD"
+    ]
+  },
+  {
+    "time": "2025-11-17T13:30:00Z",
+    "description": "Foreign Securities Purchases",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "CAD"
+    ]
+  },
+  {
+    "time": "2025-11-17T13:30:00Z",
+    "description": "Empire State Manufacturing Index",
+    "impact": "medium",
+    "category": "macro",
+    "symbols": [
+      "USD"
+    ]
+  },
+  {
+    "time": "2025-11-17T13:32:00Z",
+    "description": "Core CPI m/m",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "CAD"
+    ]
+  },
+  {
+    "time": "2025-11-17T14:00:00Z",
+    "description": "FOMC Member Williams Speaks",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "USD"
+    ]
+  },
+  {
+    "time": "2025-11-17T14:30:00Z",
+    "description": "FOMC Member Jefferson Speaks",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "USD"
+    ]
+  },
+  {
+    "time": "2025-11-17T15:00:00Z",
+    "description": "Construction Spending m/m",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "USD"
+    ]
+  },
+  {
+    "time": "2025-11-17T20:35:00Z",
+    "description": "FOMC Member Waller Speaks",
+    "impact": "medium",
+    "category": "macro",
+    "symbols": [
+      "USD"
+    ]
+  },
+  {
+    "time": "2025-11-17T23:00:00Z",
+    "description": "President Trump Speaks",
+    "impact": "medium",
+    "category": "macro",
+    "symbols": [
+      "USD"
+    ]
+  },
+  {
+    "time": "2025-11-18T00:30:00Z",
+    "description": "Monetary Policy Meeting Minutes",
+    "impact": "medium",
+    "category": "macro",
+    "symbols": [
+      "AUD"
+    ]
+  },
+  {
+    "time": "2025-11-18T08:07:00Z",
+    "description": "Unemployment Claims",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "USD"
+    ]
+  },
+  {
+    "time": "2025-11-18T08:08:00Z",
+    "description": "Unemployment Claims",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "USD"
+    ]
+  },
+  {
+    "time": "2025-11-18T08:09:00Z",
+    "description": "Unemployment Claims",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "USD"
+    ]
+  },
+  {
+    "time": "2025-11-18T08:10:00Z",
+    "description": "Unemployment Claims",
+    "impact": "high",
+    "category": "macro",
+    "symbols": [
+      "USD"
+    ]
+  },
+  {
+    "time": "2025-11-18T13:00:00Z",
+    "description": "MPC Member Pill Speaks",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "GBP"
+    ]
+  },
+  {
+    "time": "2025-11-18T13:15:00Z",
+    "description": "Housing Starts",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "CAD"
+    ]
+  },
+  {
+    "time": "2025-11-18T14:22:00Z",
+    "description": "GDT Price Index",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "NZD"
+    ]
+  },
+  {
+    "time": "2025-11-18T15:00:00Z",
+    "description": "Factory Orders m/m",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "USD"
+    ]
+  },
+  {
+    "time": "2025-11-18T15:00:00Z",
+    "description": "NAHB Housing Market Index",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "USD"
+    ]
+  },
+  {
+    "time": "2025-11-18T15:30:00Z",
+    "description": "FOMC Member Barr Speaks",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "USD"
+    ]
+  },
+  {
+    "time": "2025-11-18T16:00:00Z",
+    "description": "FOMC Member Barkin Speaks",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "USD"
+    ]
+  },
+  {
+    "time": "2025-11-18T17:00:00Z",
+    "description": "MPC Member Dhingra Speaks",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "GBP"
+    ]
+  },
+  {
+    "time": "2025-11-18T20:59:00Z",
+    "description": "TIC Long-Term Purchases",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "USD"
+    ]
+  },
+  {
+    "time": "2025-11-18T21:00:00Z",
+    "description": "TIC Long-Term Purchases",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "USD"
+    ]
+  },
+  {
+    "time": "2025-11-18T21:30:00Z",
+    "description": "API Weekly Statistical Bulletin",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "USD"
+    ]
+  },
+  {
+    "time": "2025-11-18T21:45:00Z",
+    "description": "PPI Input q/q",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "NZD"
+    ]
+  },
+  {
+    "time": "2025-11-18T21:45:00Z",
+    "description": "PPI Output q/q",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "NZD"
+    ]
+  },
+  {
+    "time": "2025-11-18T23:30:00Z",
+    "description": "MI Leading Index m/m",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "AUD"
+    ]
+  },
+  {
+    "time": "2025-11-18T23:50:00Z",
+    "description": "Core Machinery Orders m/m",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "JPY"
+    ]
+  },
+  {
+    "time": "2025-11-19T00:30:00Z",
+    "description": "Wage Price Index q/q",
+    "impact": "high",
+    "category": "macro",
+    "symbols": [
+      "AUD"
+    ]
+  },
+  {
+    "time": "2025-11-19T00:55:00Z",
+    "description": "FOMC Member Logan Speaks",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "USD"
+    ]
+  },
+  {
+    "time": "2025-11-19T07:00:00Z",
+    "description": "CPI y/y",
+    "impact": "ultra",
+    "category": "macro",
+    "symbols": [
+      "GBP"
+    ]
+  },
+  {
+    "time": "2025-11-19T07:00:00Z",
+    "description": "Core CPI y/y",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "GBP"
+    ]
+  },
+  {
+    "time": "2025-11-19T07:00:00Z",
+    "description": "PPI Input m/m",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "GBP"
+    ]
+  },
+  {
+    "time": "2025-11-19T07:00:00Z",
+    "description": "PPI Output m/m",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "GBP"
+    ]
+  },
+  {
+    "time": "2025-11-19T07:00:00Z",
+    "description": "RPI y/y",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "GBP"
+    ]
+  },
+  {
+    "time": "2025-11-19T09:00:00Z",
+    "description": "Current Account",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "EUR"
+    ]
+  },
+  {
+    "time": "2025-11-19T09:30:00Z",
+    "description": "HPI y/y",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "GBP"
+    ]
+  },
+  {
+    "time": "2025-11-19T10:00:00Z",
+    "description": "Final Core CPI y/y",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "EUR"
+    ]
+  },
+  {
+    "time": "2025-11-19T10:00:00Z",
+    "description": "Final CPI y/y",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "EUR"
+    ]
+  },
+  {
+    "time": "2025-11-19T10:03:00Z",
+    "description": "10-y Bond Auction",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "GBP"
+    ]
+  },
+  {
+    "time": "2025-11-19T13:30:00Z",
+    "description": "Trade Balance",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "USD"
+    ]
+  },
+  {
+    "time": "2025-11-19T15:00:00Z",
+    "description": "FOMC Member Miran Speaks",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "USD"
+    ]
+  },
+  {
+    "time": "2025-11-19T15:30:00Z",
+    "description": "Crude Oil Inventories",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "USD"
+    ]
+  },
+  {
+    "time": "2025-11-19T17:00:00Z",
+    "description": "President Trump Speaks",
+    "impact": "medium",
+    "category": "macro",
+    "symbols": [
+      "USD"
+    ]
+  },
+  {
+    "time": "2025-11-19T17:30:00Z",
+    "description": "Gov Council Member Vincent Speaks",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "CAD"
+    ]
+  },
+  {
+    "time": "2025-11-19T17:45:00Z",
+    "description": "FOMC Member Barkin Speaks",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "USD"
+    ]
+  },
+  {
+    "time": "2025-11-19T19:00:00Z",
+    "description": "FOMC Meeting Minutes",
+    "impact": "high",
+    "category": "macro",
+    "symbols": [
+      "USD"
+    ]
+  },
+  {
+    "time": "2025-11-19T19:00:00Z",
+    "description": "FOMC Member Williams Speaks",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "USD"
+    ]
+  },
+  {
+    "time": "2025-11-20T01:00:00Z",
+    "description": "1-y Loan Prime Rate",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "CNY"
+    ]
+  },
+  {
+    "time": "2025-11-20T01:00:00Z",
+    "description": "5-y Loan Prime Rate",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "CNY"
+    ]
+  },
+  {
+    "time": "2025-11-20T02:00:00Z",
+    "description": "RBA Assist Gov Hunter Speaks",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "AUD"
+    ]
+  },
+  {
+    "time": "2025-11-20T07:00:00Z",
+    "description": "Trade Balance",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "CHF"
+    ]
+  },
+  {
+    "time": "2025-11-20T07:00:00Z",
+    "description": "German PPI m/m",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "EUR"
+    ]
+  },
+  {
+    "time": "2025-11-20T09:38:00Z",
+    "description": "Spanish 10-y Bond Auction",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "EUR"
+    ]
+  },
+  {
+    "time": "2025-11-20T11:00:00Z",
+    "description": "German Buba Monthly Report",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "EUR"
+    ]
+  },
+  {
+    "time": "2025-11-20T11:00:00Z",
+    "description": "CBI Industrial Order Expectations",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "GBP"
+    ]
+  },
+  {
+    "time": "2025-11-20T13:27:00Z",
+    "description": "Unemployment Claims",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "USD"
+    ]
+  },
+  {
+    "time": "2025-11-20T13:28:00Z",
+    "description": "Unemployment Claims",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "USD"
+    ]
+  },
+  {
+    "time": "2025-11-20T13:29:00Z",
+    "description": "Unemployment Claims",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "USD"
+    ]
+  },
+  {
+    "time": "2025-11-20T13:30:00Z",
+    "description": "IPPI m/m",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "CAD"
+    ]
+  },
+  {
+    "time": "2025-11-20T13:30:00Z",
+    "description": "RMPI m/m",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "CAD"
+    ]
+  },
+  {
+    "time": "2025-11-20T13:30:00Z",
+    "description": "Average Hourly Earnings m/m",
+    "impact": "high",
+    "category": "macro",
+    "symbols": [
+      "USD"
+    ]
+  },
+  {
+    "time": "2025-11-20T13:30:00Z",
+    "description": "Non-Farm Employment Change",
+    "impact": "ultra",
+    "category": "macro",
+    "symbols": [
+      "USD"
+    ]
+  },
+  {
+    "time": "2025-11-20T13:30:00Z",
+    "description": "Unemployment Claims",
+    "impact": "high",
+    "category": "macro",
+    "symbols": [
+      "USD"
+    ]
+  },
+  {
+    "time": "2025-11-20T13:30:00Z",
+    "description": "Unemployment Rate",
+    "impact": "high",
+    "category": "macro",
+    "symbols": [
+      "USD"
+    ]
+  },
+  {
+    "time": "2025-11-20T13:30:00Z",
+    "description": "Philly Fed Manufacturing Index",
+    "impact": "medium",
+    "category": "macro",
+    "symbols": [
+      "USD"
+    ]
+  },
+  {
+    "time": "2025-11-20T13:50:00Z",
+    "description": "FOMC Member Hammack Speaks",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "USD"
+    ]
+  },
+  {
+    "time": "2025-11-20T15:00:00Z",
+    "description": "Consumer Confidence",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "EUR"
+    ]
+  },
+  {
+    "time": "2025-11-20T15:00:00Z",
+    "description": "Existing Home Sales",
+    "impact": "medium",
+    "category": "macro",
+    "symbols": [
+      "USD"
+    ]
+  },
+  {
+    "time": "2025-11-20T15:30:00Z",
+    "description": "Natural Gas Storage",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "USD"
+    ]
+  },
+  {
+    "time": "2025-11-20T16:00:00Z",
+    "description": "FOMC Member Cook Speaks",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "USD"
+    ]
+  },
+  {
+    "time": "2025-11-20T17:40:00Z",
+    "description": "FOMC Member Goolsbee Speaks",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "USD"
+    ]
+  },
+  {
+    "time": "2025-11-20T18:30:00Z",
+    "description": "MPC Member Dhingra Speaks",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "GBP"
+    ]
+  },
+  {
+    "time": "2025-11-20T21:00:00Z",
+    "description": "MPC Member Mann Speaks",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "GBP"
+    ]
+  },
+  {
+    "time": "2025-11-20T21:45:00Z",
+    "description": "Trade Balance",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "NZD"
+    ]
+  },
+  {
+    "time": "2025-11-20T22:00:00Z",
+    "description": "Flash Manufacturing PMI",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "AUD"
+    ]
+  },
+  {
+    "time": "2025-11-20T22:00:00Z",
+    "description": "Flash Services PMI",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "AUD"
+    ]
+  },
+  {
+    "time": "2025-11-20T23:15:00Z",
+    "description": "FOMC Member Miran Speaks",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "USD"
+    ]
+  },
+  {
+    "time": "2025-11-20T23:30:00Z",
+    "description": "National Core CPI y/y",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "JPY"
+    ]
+  },
+  {
+    "time": "2025-11-20T23:45:00Z",
+    "description": "FOMC Member Paulson Speaks",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "USD"
+    ]
+  },
+  {
+    "time": "2025-11-20T23:50:00Z",
+    "description": "Trade Balance",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "JPY"
+    ]
+  },
+  {
+    "time": "2025-11-21T00:01:00Z",
+    "description": "GfK Consumer Confidence",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "GBP"
+    ]
+  },
+  {
+    "time": "2025-11-21T00:30:00Z",
+    "description": "Flash Manufacturing PMI",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "JPY"
+    ]
+  },
+  {
+    "time": "2025-11-21T02:00:00Z",
+    "description": "Credit Card Spending y/y",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "NZD"
+    ]
+  },
+  {
+    "time": "2025-11-21T07:00:00Z",
+    "description": "Retail Sales m/m",
+    "impact": "high",
+    "category": "macro",
+    "symbols": [
+      "GBP"
+    ]
+  },
+  {
+    "time": "2025-11-21T07:00:00Z",
+    "description": "Public Sector Net Borrowing",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "GBP"
+    ]
+  },
+  {
+    "time": "2025-11-21T08:15:00Z",
+    "description": "French Flash Manufacturing PMI",
+    "impact": "medium",
+    "category": "macro",
+    "symbols": [
+      "EUR"
+    ]
+  },
+  {
+    "time": "2025-11-21T08:15:00Z",
+    "description": "French Flash Services PMI",
+    "impact": "medium",
+    "category": "macro",
+    "symbols": [
+      "EUR"
+    ]
+  },
+  {
+    "time": "2025-11-21T08:30:00Z",
+    "description": "German Flash Manufacturing PMI",
+    "impact": "high",
+    "category": "macro",
+    "symbols": [
+      "EUR"
+    ]
+  },
+  {
+    "time": "2025-11-21T08:30:00Z",
+    "description": "German Flash Services PMI",
+    "impact": "high",
+    "category": "macro",
+    "symbols": [
+      "EUR"
+    ]
+  },
+  {
+    "time": "2025-11-21T08:30:00Z",
+    "description": "ECB President Lagarde Speaks",
+    "impact": "medium",
+    "category": "macro",
+    "symbols": [
+      "EUR"
+    ]
+  },
+  {
+    "time": "2025-11-21T09:00:00Z",
+    "description": "Flash Manufacturing PMI",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "EUR"
+    ]
+  },
+  {
+    "time": "2025-11-21T09:00:00Z",
+    "description": "Flash Services PMI",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "EUR"
+    ]
+  },
+  {
+    "time": "2025-11-21T09:30:00Z",
+    "description": "Flash Manufacturing PMI",
+    "impact": "high",
+    "category": "macro",
+    "symbols": [
+      "GBP"
+    ]
+  },
+  {
+    "time": "2025-11-21T09:30:00Z",
+    "description": "Flash Services PMI",
+    "impact": "high",
+    "category": "macro",
+    "symbols": [
+      "GBP"
+    ]
+  },
+  {
+    "time": "2025-11-21T12:30:00Z",
+    "description": "FOMC Member Williams Speaks",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "USD"
+    ]
+  },
+  {
+    "time": "2025-11-21T12:40:00Z",
+    "description": "SNB Chairman Schlegel Speaks",
+    "impact": "medium",
+    "category": "macro",
+    "symbols": [
+      "CHF"
+    ]
+  },
+  {
+    "time": "2025-11-21T13:00:00Z",
+    "description": "German Buba President Nagel Speaks",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "EUR"
+    ]
+  },
+  {
+    "time": "2025-11-21T13:00:00Z",
+    "description": "FOMC Member Collins Speaks",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "USD"
+    ]
+  },
+  {
+    "time": "2025-11-21T13:30:00Z",
+    "description": "Core Retail Sales m/m",
+    "impact": "medium",
+    "category": "macro",
+    "symbols": [
+      "CAD"
+    ]
+  },
+  {
+    "time": "2025-11-21T13:30:00Z",
+    "description": "Retail Sales m/m",
+    "impact": "medium",
+    "category": "macro",
+    "symbols": [
+      "CAD"
+    ]
+  },
+  {
+    "time": "2025-11-21T13:30:00Z",
+    "description": "NHPI m/m",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "CAD"
+    ]
+  },
+  {
+    "time": "2025-11-21T13:30:00Z",
+    "description": "FOMC Member Barr Speaks",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "USD"
+    ]
+  },
+  {
+    "time": "2025-11-21T13:30:00Z",
+    "description": "FOMC Member Miran Speaks",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "USD"
+    ]
+  },
+  {
+    "time": "2025-11-21T13:45:00Z",
+    "description": "FOMC Member Jefferson Speaks",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "USD"
+    ]
+  },
+  {
+    "time": "2025-11-21T14:00:00Z",
+    "description": "FOMC Member Logan Speaks",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "USD"
+    ]
+  },
+  {
+    "time": "2025-11-21T14:45:00Z",
+    "description": "Flash Manufacturing PMI",
+    "impact": "high",
+    "category": "macro",
+    "symbols": [
+      "USD"
+    ]
+  },
+  {
+    "time": "2025-11-21T14:45:00Z",
+    "description": "Flash Services PMI",
+    "impact": "high",
+    "category": "macro",
+    "symbols": [
+      "USD"
+    ]
+  },
+  {
+    "time": "2025-11-21T15:00:00Z",
+    "description": "Revised UoM Consumer Sentiment",
+    "impact": "medium",
+    "category": "macro",
+    "symbols": [
+      "USD"
+    ]
+  },
+  {
+    "time": "2025-11-21T15:00:00Z",
+    "description": "Final Wholesale Inventories m/m",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "USD"
+    ]
+  },
+  {
+    "time": "2025-11-21T15:00:00Z",
+    "description": "Revised UoM Inflation Expectations",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "USD"
+    ]
+  },
+  {
+    "time": "2025-11-21T15:15:00Z",
+    "description": "CB Leading Index m/m",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "USD"
+    ]
+  },
+  {
+    "time": "2025-11-21T15:40:00Z",
+    "description": "MPC Member Pill Speaks",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "GBP"
+    ]
+  },
+  {
+    "time": "2025-11-22T11:00:00Z",
+    "description": "ECB President Lagarde Speaks",
+    "impact": "medium",
+    "category": "macro",
+    "symbols": [
+      "EUR"
+    ]
+  },
+  {
+    "time": "2025-11-22T16:15:00Z",
+    "description": "G20 Meetings",
+    "impact": "low",
+    "category": "macro",
+    "symbols": [
+      "ALL"
+    ]
+  },
+  {
+    "time": "2025-11-22T17:30:00Z",
+    "description": "SNB Chairman Schlegel Speaks",
+    "impact": "medium",
+    "category": "macro",
+    "symbols": [
+      "CHF"
+    ]
+  }
+]
